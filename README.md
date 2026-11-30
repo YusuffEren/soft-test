@@ -7,6 +7,11 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * **Methodology:** Kanban (`Backlog` → `Ready [4]` → `In Progress [3]` → `In Review [2]` → `Done`)
 * **Tech Stack:** Java 21, Spring Boot 3, Maven, JUnit 5, JaCoCo, PostgreSQL/H2, GitHub Actions, Docker
 
+## Individual Task Guides (Turn-by-Turn)
+* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Initial turn done (`IT-10` PR ready for review)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — 👉 **ACTIVE TURN NOW** (Review `IT-10` PR → Start `IT-13` TDD #2)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ⏳ Next turn (Review `IT-13` PR → Start `IT-16` TDD #3)
+
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)
 * [Kanban Board Setup & Week 1–2 Task Distribution](docs/02-kanban-board-and-week1-tasks.md)
