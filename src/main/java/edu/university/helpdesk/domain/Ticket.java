@@ -10,10 +10,13 @@ public class Ticket {
     private final TicketCategory category;
     private final TicketPriority priority;
     private final String requesterId;
+    private String assigneeId;
     private TicketStatus status;
     private int reopenCount;
     private final Instant createdAt;
     private final Instant slaDeadline;
+    private String resolutionNote;
+    private Instant resolvedAt;
 
     public Ticket(
             UUID id,
@@ -77,5 +80,17 @@ public class Ticket {
 
     public Instant getSlaDeadline() {
         return slaDeadline;
+    }
+
+    public String getAssigneeId() {
+        return assigneeId;
+    }
+
+    public String getResolutionNote() {
+        return resolutionNote;
+    }
+
+    public Instant getResolvedAt() {
+        return resolvedAt;
     }
 }
