@@ -93,4 +93,19 @@ public class Ticket {
     public Instant getResolvedAt() {
         return resolvedAt;
     }
+
+    void assignTo(String assigneeId) {
+        this.assigneeId = assigneeId;
+        this.status = TicketStatus.ASSIGNED;
+    }
+
+    void markResolved(String resolutionNote, Instant resolvedAt) {
+        this.resolutionNote = resolutionNote;
+        this.resolvedAt = resolvedAt;
+        this.status = TicketStatus.RESOLVED;
+    }
+
+    void updateStatus(TicketStatus newStatus) {
+        this.status = newStatus;
+    }
 }
