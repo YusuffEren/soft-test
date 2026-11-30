@@ -223,4 +223,25 @@ class TicketLifecycleTest {
         lifecycleService.transition(ticket, TicketStatus.CLOSED, "manager1", UserRole.MANAGER);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
+
+    @Test
+    void rejectsCrossRoleUnauthorizedTransitionsAndNonOpenAssignment() {
+        Ticket ticket = newOpenTicket();
+        lifecycleService.assign(ticket, "manager1", UserRole.MANAGER, "tech1");
+
+        assertThatThrownBy(() -> lifecycleService.assign(ticket, "manager1", UserRole.MANAGER, "tech2"))
+                .isInstanceOf(InvalidStateTransitionException.class);
+        assertThat(ticket.getAssigneeId()).isEqualTo("tech1");
+
+        assertThatThrownBy(() -> lifecycleService.transition(ticket, TicketStatus.IN_PROGRESS, "student1", UserRole.REQUESTER))
+                .isInstanceOf(UnauthorizedTransitionException.class);
+        assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
+
+        lifecycleService.transition(ticket, TicketStatus.IN_PROGRESS, "tech1", UserRole.TECHNICIAN);
+        lifecycleService.transition(ticket, TicketStatus.RESOLVED, "tech1", UserRole.TECHNICIAN, "Resolved network driver issue");
+
+        assertThatThrownBy(() -> lifecycleService.transition(ticket, TicketStatus.CLOSED, "tech1", UserRole.TECHNICIAN))
+                .isInstanceOf(UnauthorizedTransitionException.class);
+        assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
+    }
 }
