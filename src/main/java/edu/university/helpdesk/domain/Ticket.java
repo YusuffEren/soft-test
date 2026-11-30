@@ -1,0 +1,81 @@
+package edu.university.helpdesk.domain;
+
+import java.time.Instant;
+import java.util.UUID;
+
+public class Ticket {
+    private final UUID id;
+    private final String title;
+    private final String description;
+    private final TicketCategory category;
+    private final TicketPriority priority;
+    private final String requesterId;
+    private TicketStatus status;
+    private int reopenCount;
+    private final Instant createdAt;
+    private final Instant slaDeadline;
+
+    public Ticket(
+            UUID id,
+            String title,
+            String description,
+            TicketCategory category,
+            TicketPriority priority,
+            String requesterId,
+            TicketStatus status,
+            int reopenCount,
+            Instant createdAt,
+            Instant slaDeadline
+    ) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.priority = priority;
+        this.requesterId = requesterId;
+        this.status = status;
+        this.reopenCount = reopenCount;
+        this.createdAt = createdAt;
+        this.slaDeadline = slaDeadline;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public TicketCategory getCategory() {
+        return category;
+    }
+
+    public TicketPriority getPriority() {
+        return priority;
+    }
+
+    public String getRequesterId() {
+        return requesterId;
+    }
+
+    public TicketStatus getStatus() {
+        return status;
+    }
+
+    public int getReopenCount() {
+        return reopenCount;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getSlaDeadline() {
+        return slaDeadline;
+    }
+}
