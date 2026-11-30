@@ -1,15 +1,20 @@
 package edu.university.helpdesk.domain;
 
 import java.time.Clock;
-import java.time.Duration;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 public class TicketFactory {
+    public static final int MIN_TITLE_LENGTH = 3;
+    public static final int MAX_TITLE_LENGTH = 120;
+    public static final int MIN_DESCRIPTION_LENGTH = 10;
+    public static final int MAX_DESCRIPTION_LENGTH = 1000;
+
     private final Clock clock;
 
     public TicketFactory(Clock clock) {
-        this.clock = clock;
+        this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
     public Ticket create(
@@ -19,41 +24,55 @@ public class TicketFactory {
             TicketPriority priority,
             String requesterId
     ) {
-        if (title == null || title.trim().length() < 3 || title.trim().length() > 120) {
-            throw new TicketValidationException("Ticket title must be between 3 and 120 characters");
-        }
-        if (description == null || description.trim().length() < 10 || description.trim().length() > 1000) {
-            throw new TicketValidationException("Ticket description must be between 10 and 1000 characters");
-        }
-        if (category == null) {
-            throw new TicketValidationException("Ticket category is required");
-        }
-        if (priority == null) {
-            throw new TicketValidationException("Ticket priority is required");
-        }
-        if (requesterId == null || requesterId.isBlank()) {
-            throw new TicketValidationException("Ticket requester is required");
-        }
+        String normalizedTitle = requireLengthInRange(title, "title", MIN_TITLE_LENGTH, MAX_TITLE_LENGTH);
+        String normalizedDescription = requireLengthInRange(
+                description, "description", MIN_DESCRIPTION_LENGTH, MAX_DESCRIPTION_LENGTH
+        );
+        TicketCategory validCategory = requireNonNull(category, "category");
+        TicketPriority validPriority = requireNonNull(priority, "priority");
+        String normalizedRequester = requireNonBlank(requesterId, "requester");
 
         Instant createdAt = clock.instant();
-        Duration slaDuration = switch (priority) {
-            case CRITICAL -> Duration.ofHours(2);
-            case HIGH -> Duration.ofHours(8);
-            case MEDIUM -> Duration.ofHours(24);
-            case LOW -> Duration.ofHours(72);
-        };
+        Instant slaDeadline = createdAt.plus(validPriority.slaDuration());
 
         return new Ticket(
                 UUID.randomUUID(),
-                title.trim(),
-                description.trim(),
-                category,
-                priority,
-                requesterId.trim(),
+                normalizedTitle,
+                normalizedDescription,
+                validCategory,
+                validPriority,
+                normalizedRequester,
                 TicketStatus.OPEN,
                 0,
                 createdAt,
-                createdAt.plus(slaDuration)
+                slaDeadline
         );
+    }
+
+    private String requireLengthInRange(String value, String fieldName, int min, int max) {
+        if (value == null) {
+            throw new TicketValidationException("Ticket " + fieldName + " is required");
+        }
+        String trimmed = value.trim();
+        if (trimmed.length() < min || trimmed.length() > max) {
+            throw new TicketValidationException(
+                    "Ticket " + fieldName + " must be between " + min + " and " + max + " characters"
+            );
+        }
+        return trimmed;
+    }
+
+    private String requireNonBlank(String value, String fieldName) {
+        if (value == null || value.isBlank()) {
+            throw new TicketValidationException("Ticket " + fieldName + " is required");
+        }
+        return value.trim();
+    }
+
+    private <T> T requireNonNull(T value, String fieldName) {
+        if (value == null) {
+            throw new TicketValidationException("Ticket " + fieldName + " is required");
+        }
+        return value;
     }
 }
