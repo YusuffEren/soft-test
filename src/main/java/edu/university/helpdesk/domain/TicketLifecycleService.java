@@ -1,6 +1,7 @@
 package edu.university.helpdesk.domain;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Objects;
@@ -46,7 +47,12 @@ public class TicketLifecycleService {
         }
         String normalizedAssignee = requireNonBlankAssignee(assigneeId);
 
+        TicketStatus fromStatus = ticket.getStatus();
         ticket.assignTo(normalizedAssignee);
+        auditTrail.append(new AuditEntry(
+                ticket.getId(), fromStatus, TicketStatus.ASSIGNED, actorId, actorRole, clock.instant(),
+                "Assigned to " + normalizedAssignee
+        ));
         return ticket;
     }
 
@@ -74,19 +80,33 @@ public class TicketLifecycleService {
         ensureValidTransition(ticket.getStatus(), targetStatus);
         ensureAuthorized(ticket, targetStatus, actorId, actorRole);
 
+        TicketStatus fromStatus = ticket.getStatus();
+
         if (targetStatus == TicketStatus.RESOLVED) {
             String normalizedNote = requireValidResolutionNote(note);
-            ticket.markResolved(normalizedNote, clock.instant());
+            Instant now = clock.instant();
+            ticket.markResolved(normalizedNote, now);
+            auditTrail.append(new AuditEntry(
+                    ticket.getId(), fromStatus, targetStatus, actorId, actorRole, now, normalizedNote
+            ));
             return ticket;
         }
 
         if (targetStatus == TicketStatus.REOPENED) {
             ensureReopenLimitNotReached(ticket);
             ticket.markReopened();
+            auditTrail.append(new AuditEntry(
+                    ticket.getId(), fromStatus, targetStatus, actorId, actorRole, clock.instant(),
+                    note == null || note.isBlank() ? null : note.trim()
+            ));
             return ticket;
         }
 
         ticket.updateStatus(targetStatus);
+        auditTrail.append(new AuditEntry(
+                ticket.getId(), fromStatus, targetStatus, actorId, actorRole, clock.instant(),
+                note == null || note.isBlank() ? null : note.trim()
+        ));
         return ticket;
     }
 
