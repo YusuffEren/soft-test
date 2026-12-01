@@ -97,7 +97,7 @@ Follow strict **Red → Green → Refactor** commits:
 
 ## 2. Your Upcoming Tasks (Weeks 2–6)
 - [ ] `IT-17` (Week 2): Create **2 UML Sequence Diagrams** (normal flow + failure/unauthorized path) in `docs/uml/` and expose initial REST endpoints (`POST /api/tickets`, `GET /api/tickets/{id}`, `PATCH /api/tickets/{id}/status`).
-- [ ] `IT-09` (Week 2): Maintain `docs/risk-register.md` and feasibility notes.
+- [x] `IT-09` (Week 2): Maintain `docs/risk-register.md` and feasibility notes. *(v1.0 done; review it at each checkpoint)*
 - [ ] **TDD #6** (Week 3): Implement Service Dashboard summary & filtering (`SR-11`) with Red–Green–Refactor evidence (`docs/tdd/tdd-06-dashboard.md`).
 - [ ] **CI Fail & Fix Evidence** (Week 3): Record 1 genuine (or explicitly labeled controlled) failed GitHub Actions CI run, root cause, and corrective fix in `docs/ci-evidence.md`.
 - [ ] **Docker & Test Deployment** (Week 4): Add `Dockerfile`, `docker-compose.yml` (App + PostgreSQL + synthetic seed data), `docs/setup-guide.md`, and **3 Acceptance Tests**.

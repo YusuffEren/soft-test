@@ -14,6 +14,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)
+* [Risk Register & Feasibility Notes](docs/risk-register.md)
 * [Kanban Board Setup & Week 1–2 Task Distribution](docs/02-kanban-board-and-week1-tasks.md)
 * [Requirements Baseline v1.0 (6 User, 12 System, 4 Measurable NFRs)](docs/03-requirements-baseline.md)
 * [Form-Based Specifications & Decision Table](docs/04-specifications-and-decision-table.md)

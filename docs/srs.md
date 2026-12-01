@@ -157,7 +157,7 @@ TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-s
 | `OI-04` | Exception → HTTP status mapping (`400`/`403`/`409`/`404`) and error codes are specified but not implemented yet. | SRS assembly | Buğra (`IT-17`) |
 
 ### 9.3 Related Documents
-[Proposal](01-proposal.md) · [Kanban Board & Tasks](02-kanban-board-and-week1-tasks.md) · [Kanban Flow Metrics](kanban-flow-metrics.md) · [Elicitation Notes](elicitation-notes.md)
+[Proposal](01-proposal.md) · [Kanban Board & Tasks](02-kanban-board-and-week1-tasks.md) · [Kanban Flow Metrics](kanban-flow-metrics.md) · [Elicitation Notes](elicitation-notes.md) · [Risk Register](risk-register.md)
 
 ---
 
