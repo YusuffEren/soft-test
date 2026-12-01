@@ -14,11 +14,11 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)
-* [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Kanban Board Setup & Week 1–2 Task Distribution](docs/02-kanban-board-and-week1-tasks.md)
 * [Requirements Baseline v1.0 (6 User, 12 System, 4 Measurable NFRs)](docs/03-requirements-baseline.md)
 * [Form-Based Specifications & Decision Table](docs/04-specifications-and-decision-table.md)
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
+* [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)
 * [Kanban Flow Metrics (`IT-12`)](docs/kanban-flow-metrics.md)
