@@ -92,8 +92,7 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <!-- CONTROLLED FAILURE: deliberately above the real 97.96% to prove the gate blocks CI -->
-                                            <minimum>0.99</minimum>
+                                            <minimum>0.80</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
