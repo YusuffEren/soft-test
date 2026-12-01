@@ -1,6 +1,8 @@
 package edu.university.helpdesk.domain;
 
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Objects;
 
 public class SlaEvaluationService {
@@ -11,6 +13,16 @@ public class SlaEvaluationService {
     }
 
     public SlaEvaluation evaluate(Ticket ticket) {
-        throw new UnsupportedOperationException("SLA evaluation not yet implemented");
+        if (ticket == null) {
+            throw new IllegalArgumentException("ticket must not be null");
+        }
+        Instant deadline = ticket.getSlaDeadline();
+        if (ticket.getStatus() == TicketStatus.RESOLVED || ticket.getStatus() == TicketStatus.CLOSED) {
+            return new SlaEvaluation(deadline, false, 0L);
+        }
+        Instant now = clock.instant();
+        boolean overdue = now.isAfter(deadline);
+        long minutes = Duration.between(now, deadline).toMinutes();
+        return new SlaEvaluation(deadline, overdue, minutes);
     }
 }
