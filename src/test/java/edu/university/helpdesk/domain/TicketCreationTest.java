@@ -132,4 +132,50 @@ class TicketCreationTest {
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.OPEN);
         assertThat(ticket.getSlaDeadline()).isEqualTo(Instant.parse("2026-12-01T11:00:00Z"));
     }
+
+    @Test
+    void rejectsNullTitleAndNullDescriptionAndOverlongDescription() {
+        assertThatThrownBy(() -> ticketFactory.create(
+                null,
+                "Valid description with sufficient length",
+                TicketCategory.SOFTWARE,
+                TicketPriority.MEDIUM,
+                "student1"
+        ))
+                .isInstanceOf(TicketValidationException.class)
+                .hasMessageContaining("title");
+
+        assertThatThrownBy(() -> ticketFactory.create(
+                "Valid title",
+                null,
+                TicketCategory.SOFTWARE,
+                TicketPriority.MEDIUM,
+                "student1"
+        ))
+                .isInstanceOf(TicketValidationException.class)
+                .hasMessageContaining("description");
+
+        assertThatThrownBy(() -> ticketFactory.create(
+                "Valid title",
+                "D".repeat(1001),
+                TicketCategory.SOFTWARE,
+                TicketPriority.MEDIUM,
+                "student1"
+        ))
+                .isInstanceOf(TicketValidationException.class)
+                .hasMessageContaining("description");
+    }
+
+    @Test
+    void trimsWhitespaceBeforeCheckingTitleLengthBounds() {
+        assertThatThrownBy(() -> ticketFactory.create(
+                "  ab  ",
+                "Valid description with sufficient length",
+                TicketCategory.HARDWARE,
+                TicketPriority.LOW,
+                "student1"
+        ))
+                .isInstanceOf(TicketValidationException.class)
+                .hasMessageContaining("title");
+    }
 }

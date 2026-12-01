@@ -1,11 +1,25 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Active)**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 2 — Active)**
 
 ---
 
-## 1. What You Must Do Right Now (Step-by-Step)
+## 0. Rotation 2 — What You Must Do Right Now (After PR #3 & PR #4)
+- [x] Rotation 1 Complete: Reviewed PR #1 (`IT-10`) and merged PR #2 (`IT-13` TDD #2).
+- [ ] **Step 1 — Review & Merge Yusuf's PR #4 (`feat/IT-19-sla-deadline`):**
+  1. Open PR #4 on https://github.com/YusuffEren/soft-test/pulls (`IT-03`, `IT-11`, `IT-12`, `IT-19` TDD #4 + PR #1 review follow-up tests).
+  2. Verify CI is **GREEN** (34/34 tests) and leave substantive review comments.
+  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Start `IT-14` (Core Domain Class Diagram + SRS v1) & TDD #5 on a new branch (`feat/IT-14-srs-and-integration`):**
+  1. Create `docs/uml/class-diagram.md` (core domain classes: `Ticket`, `TicketFactory`, `TicketLifecycleService`, `SlaEvaluationService`, `SlaEvaluation`, enums, exceptions — no framework boilerplate).
+  2. Assemble `docs/srs.md` (Chapter 4 SRS template linking requirements, UML diagrams, glossary, assumptions, and change history).
+  3. Add **TDD #5** (e.g., Audit Trail recording on ticket transitions per `SR-10`) with Red → Green → Refactor commits + `docs/tdd/tdd-05-audit-trail.md`.
+  4. Push branch, open PR #5, and request **Buğra** as reviewer.
+
+---
+
+## 1. Completed Rotation 1 Reference (Done)
 
 ### Step 1 — Review & Merge Yusuf's Pull Request (`IT-10`)
 1. Go to GitHub Pull Requests: https://github.com/YusuffEren/soft-test/pulls

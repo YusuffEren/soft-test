@@ -6,5 +6,9 @@ public enum TicketStatus {
     IN_PROGRESS,
     RESOLVED,
     REOPENED,
-    CLOSED
+    CLOSED;
+
+    public boolean isSlaStopped() {
+        return this == RESOLVED || this == CLOSED;
+    }
 }
