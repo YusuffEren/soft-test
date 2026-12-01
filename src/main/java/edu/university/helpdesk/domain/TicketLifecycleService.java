@@ -49,10 +49,8 @@ public class TicketLifecycleService {
 
         TicketStatus fromStatus = ticket.getStatus();
         ticket.assignTo(normalizedAssignee);
-        auditTrail.append(new AuditEntry(
-                ticket.getId(), fromStatus, TicketStatus.ASSIGNED, actorId, actorRole, clock.instant(),
-                "Assigned to " + normalizedAssignee
-        ));
+        recordTransition(ticket, fromStatus, TicketStatus.ASSIGNED, actorId, actorRole, clock.instant(),
+                "Assigned to " + normalizedAssignee);
         return ticket;
     }
 
@@ -81,33 +79,47 @@ public class TicketLifecycleService {
         ensureAuthorized(ticket, targetStatus, actorId, actorRole);
 
         TicketStatus fromStatus = ticket.getStatus();
+        Instant now = clock.instant();
+        String auditNote;
 
-        if (targetStatus == TicketStatus.RESOLVED) {
-            String normalizedNote = requireValidResolutionNote(note);
-            Instant now = clock.instant();
-            ticket.markResolved(normalizedNote, now);
-            auditTrail.append(new AuditEntry(
-                    ticket.getId(), fromStatus, targetStatus, actorId, actorRole, now, normalizedNote
-            ));
-            return ticket;
+        switch (targetStatus) {
+            case RESOLVED -> {
+                auditNote = requireValidResolutionNote(note);
+                ticket.markResolved(auditNote, now);
+            }
+            case REOPENED -> {
+                ensureReopenLimitNotReached(ticket);
+                auditNote = normalizeOptionalNote(note);
+                ticket.markReopened();
+            }
+            default -> {
+                auditNote = normalizeOptionalNote(note);
+                ticket.updateStatus(targetStatus);
+            }
         }
 
-        if (targetStatus == TicketStatus.REOPENED) {
-            ensureReopenLimitNotReached(ticket);
-            ticket.markReopened();
-            auditTrail.append(new AuditEntry(
-                    ticket.getId(), fromStatus, targetStatus, actorId, actorRole, clock.instant(),
-                    note == null || note.isBlank() ? null : note.trim()
-            ));
-            return ticket;
-        }
-
-        ticket.updateStatus(targetStatus);
-        auditTrail.append(new AuditEntry(
-                ticket.getId(), fromStatus, targetStatus, actorId, actorRole, clock.instant(),
-                note == null || note.isBlank() ? null : note.trim()
-        ));
+        recordTransition(ticket, fromStatus, targetStatus, actorId, actorRole, now, auditNote);
         return ticket;
+    }
+
+    /**
+     * Appends the SR-10 audit entry. Called only after every guard has passed and the ticket has been
+     * mutated, so rejected attempts never leave an entry (Form-Based Spec #1: "no state change").
+     */
+    private void recordTransition(
+            Ticket ticket,
+            TicketStatus fromStatus,
+            TicketStatus toStatus,
+            String actorId,
+            UserRole actorRole,
+            Instant at,
+            String note
+    ) {
+        auditTrail.append(new AuditEntry(ticket.getId(), fromStatus, toStatus, actorId, actorRole, at, note));
+    }
+
+    private String normalizeOptionalNote(String note) {
+        return note == null || note.isBlank() ? null : note.trim();
     }
 
     private void ensureValidTransition(TicketStatus currentStatus, TicketStatus targetStatus) {
