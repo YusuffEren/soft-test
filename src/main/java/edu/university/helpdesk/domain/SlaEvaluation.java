@@ -7,4 +7,7 @@ public record SlaEvaluation(
         boolean overdue,
         long remainingOrOverdueMinutes
 ) {
+    public static SlaEvaluation stopped(Instant slaDeadline) {
+        return new SlaEvaluation(slaDeadline, false, 0L);
+    }
 }

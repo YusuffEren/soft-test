@@ -17,8 +17,8 @@ public class SlaEvaluationService {
             throw new IllegalArgumentException("ticket must not be null");
         }
         Instant deadline = ticket.getSlaDeadline();
-        if (ticket.getStatus() == TicketStatus.RESOLVED || ticket.getStatus() == TicketStatus.CLOSED) {
-            return new SlaEvaluation(deadline, false, 0L);
+        if (ticket.getStatus().isSlaStopped()) {
+            return SlaEvaluation.stopped(deadline);
         }
         Instant now = clock.instant();
         boolean overdue = now.isAfter(deadline);
