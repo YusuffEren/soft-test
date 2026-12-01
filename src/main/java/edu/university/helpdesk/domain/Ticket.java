@@ -105,6 +105,11 @@ public class Ticket {
         this.status = TicketStatus.RESOLVED;
     }
 
+    void markReopened() {
+        this.reopenCount++;
+        this.status = TicketStatus.REOPENED;
+    }
+
     void updateStatus(TicketStatus newStatus) {
         this.status = newStatus;
     }

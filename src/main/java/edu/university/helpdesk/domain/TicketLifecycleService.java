@@ -73,6 +73,16 @@ public class TicketLifecycleService {
             return ticket;
         }
 
+        if (targetStatus == TicketStatus.REOPENED) {
+            if (ticket.getReopenCount() >= 2) {
+                throw new ReopenLimitExceededException(
+                        "REOPEN_LIMIT_EXCEEDED: ticket has already been reopened 2 times"
+                );
+            }
+            ticket.markReopened();
+            return ticket;
+        }
+
         ticket.updateStatus(targetStatus);
         return ticket;
     }
