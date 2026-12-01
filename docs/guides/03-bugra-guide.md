@@ -99,7 +99,7 @@ Follow strict **Red → Green → Refactor** commits:
 - [ ] `IT-17` (Week 2): Create **2 UML Sequence Diagrams** (normal flow + failure/unauthorized path) in `docs/uml/` and expose initial REST endpoints (`POST /api/tickets`, `GET /api/tickets/{id}`, `PATCH /api/tickets/{id}/status`).
 - [ ] `IT-09` (Week 2): Maintain `docs/risk-register.md` and feasibility notes.
 - [ ] **TDD #6** (Week 3): Implement Service Dashboard summary & filtering (`SR-11`) with Red–Green–Refactor evidence (`docs/tdd/tdd-06-dashboard.md`).
-- [ ] **CI Fail & Fix Evidence** (Week 3): Record 1 genuine (or explicitly labeled controlled) failed GitHub Actions CI run, root cause, and corrective fix in `docs/ci-evidence.md`.
+- [x] **CI Fail & Fix Evidence** (Week 3, done early in PR #8, controlled failure + OR-02 coverage gate): Record 1 genuine (or explicitly labeled controlled) failed GitHub Actions CI run, root cause, and corrective fix in `docs/ci-evidence.md`.
 - [ ] **Docker & Test Deployment** (Week 4): Add `Dockerfile`, `docker-compose.yml` (App + PostgreSQL + synthetic seed data), `docs/setup-guide.md`, and **3 Acceptance Tests**.
 - [ ] **Rollback & Recovery Rehearsal** (Week 5): Demonstrate `v1.0.0` → faulty `v1.1.0` → rollback to `v1.0.0` with DB compatibility notes and `/api/health` smoke check.
 - [ ] **Week 6:** Tag final release (`v1.0.0`), export evidence archive, verify instructor permissions, and prepare individual defense.
