@@ -9,8 +9,8 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Individual Task Guides (Turn-by-Turn)
 * [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 2 done (Reviewed/merged PR #3; opened PR #4 for `IT-03`, `IT-11`, `IT-12`, `IT-19` TDD #4)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — 👉 **ACTIVE TURN NOW** (Review & merge PR #4 → `IT-14` Class Diagram + SRS v1 + TDD #5 / Integration Tests)
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ⏳ Next turn (Review Alper's PR → `IT-17` Sequence Diagrams + REST API + TDD #6 Dashboard)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 2 done (Reviewed/merged PR #4; opened PR #5 for `IT-14` Class Diagram + SRS v1 + TDD #5 Audit Trail)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW** (Review & merge PR #5 → `IT-17` Sequence Diagrams + REST API + TDD #6 Dashboard)
 
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)
@@ -21,6 +21,9 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)
 * [Kanban Flow Metrics (`IT-12`)](docs/kanban-flow-metrics.md)
+* [Software Requirements Specification v1.0 (`IT-14`)](docs/srs.md)
+* [UML Core Domain Class Diagram (`IT-14`)](docs/uml/class-diagram.md)
+* TDD Evidence: [#1 Validation](docs/tdd/tdd-01-ticket-validation.md) · [#2 State Machine](docs/tdd/tdd-02-state-machine.md) · [#3 Reopen Limit](docs/tdd/tdd-03-reopen-limit.md) · [#4 SLA Deadline](docs/tdd/tdd-04-sla-deadline.md) · [#5 Audit Trail](docs/tdd/tdd-05-audit-trail.md)
 
 ## Quick Start (Build & Test)
 ```bash
