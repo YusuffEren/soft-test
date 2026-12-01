@@ -132,7 +132,8 @@ TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-s
 ## 8. System Evolution
 * **Week 3–4 Change Challenge #1: Priority-Based Escalation Policy.** Overdue `HIGH`/`CRITICAL` tickets in active states will carry an escalation flag/rule. It will be logged in `docs/change-log.md`, and the state diagram, class diagram and this SRS will move to v1.1.
 * **Persistence:** a JPA adapter for `Ticket` and `AuditTrail` on PostgreSQL (H2 for tests) completes `SR-10`.
-* **Anticipated:** SSO/LDAP integration, email notifications, and SLA pause during `REOPENED` waiting time are explicitly deferred.
+* **Deferred (out of MVP scope per the Proposal):** SSO/LDAP integration and email/SMS notifications.
+* **Proposal, not yet agreed:** whether the SLA clock should restart or pause when a ticket is `REOPENED`. Currently the original `slaDeadline` still applies.
 
 ---
 
@@ -152,6 +153,7 @@ TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-s
 | `OI-01` | `remainingOrOverdueMinutes` truncates toward zero, so a ticket that is 1–59 s overdue reports `0`, the same value as the exact-deadline and stopped cases. Decide the rounding rule before the dashboard (`SR-11`). | PR #4 review | Yusuf / Buğra |
 | `OI-02` | `SR-08` deadlines are asserted only for `MEDIUM` and `CRITICAL`; add `HIGH` and `LOW` (a parameterised test). | PR #4 review | Yusuf |
 | `OI-03` | Resolved-late tickets return `overdue = false` (SLA stopped). `UR-05`/`UR-06` may need a "breached" indicator on the dashboard. | PR #4 review | Team |
+| `OI-05` | `AuditEntry` accepts a null `actorId`, and the domain services do not reject a blank `actorId` either. Form-Based Spec #1 marks `actorId` as required. Enforce this at the REST boundary (authenticated user context) or add a domain guard. | TDD #5 self-review | Alper / Buğra |
 | `OI-04` | Exception → HTTP status mapping (`400`/`403`/`409`/`404`) and error codes are specified but not implemented yet. | SRS assembly | Buğra (`IT-17`) |
 
 ### 9.3 Related Documents
