@@ -1,7 +1,25 @@
 # Individual Task Guide — Buğra
 
 **Role Focus:** CI/CD Pipeline, Persistence, Docker Packaging & Acceptance Testing  
-**Current Turn Status:** ⏳ **Waiting for Alper to open PR (`feat/IT-13-state-machine`)**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 2 — Active)**
+
+---
+
+## 0. Rotation 2 — What You Must Do Right Now (After PR #5)
+- [x] Rotation 1 Complete: Reviewed & merged PR #2 (`IT-13`), delivered PR #3 (`IT-16` TDD #3).
+- [ ] **Step 1 — Review & Merge Alper's PR #5 (`feat/IT-14-srs-and-integration`):**
+  1. Open PR #5 on https://github.com/YusuffEren/soft-test/pulls (`IT-14` Class Diagram + SRS v1 + TDD #5 Audit Trail).
+  2. Verify CI is **GREEN** (41/41 tests). Check that the RED (`acd749f`), GREEN (`5496e4d`) and REFACTOR (`26662de`) commits and `docs/tdd/tdd-05-audit-trail.md` are present.
+  3. Leave substantive review comments. Suggested focus:
+     * whether the audit-entry fields match Form-Based Spec #1;
+     * `CONF-03` (should rejected attempts be audited?);
+     * the `AuditTrail` port design for your upcoming JPA persistence adapter.
+  4. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Start `IT-17` on a new branch (`feat/IT-17-rest-and-sequence`):**
+  1. Create 2 UML Sequence Diagrams (normal flow + unauthorized/reopen-limit failure path) in `docs/uml/` and link them from `docs/srs.md` §7.
+  2. Expose `POST /api/tickets`, `GET /api/tickets/{id}`, `PATCH /api/tickets/{id}/status`, mapping the domain exceptions to `400`/`403`/`409`/`404` (closes `OI-04` in `docs/srs.md`).
+  3. **TDD #6:** Service Dashboard (`SR-11`) with Red → Green → Refactor + `docs/tdd/tdd-06-dashboard.md`. Decide `OI-01`/`OI-03` (SLA minutes rounding, late-resolved breach count) first.
+  4. Push the branch, open PR #6, and request **Yusuf** as reviewer.
 
 ---
 

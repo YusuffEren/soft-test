@@ -1,21 +1,21 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 2 — Active)**
+**Current Turn Status:** ✅ **Rotation 2 Completed — Handing off to Buğra (PR #5 `feat/IT-14-srs-and-integration`)**
 
 ---
 
-## 0. Rotation 2 — What You Must Do Right Now (After PR #3 & PR #4)
+## 0. Rotation 2 — Completed
 - [x] Rotation 1 Complete: Reviewed PR #1 (`IT-10`) and merged PR #2 (`IT-13` TDD #2).
-- [ ] **Step 1 — Review & Merge Yusuf's PR #4 (`feat/IT-19-sla-deadline`):**
-  1. Open PR #4 on https://github.com/YusuffEren/soft-test/pulls (`IT-03`, `IT-11`, `IT-12`, `IT-19` TDD #4 + PR #1 review follow-up tests).
-  2. Verify CI is **GREEN** (34/34 tests) and leave substantive review comments.
-  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
-- [ ] **Step 2 — Start `IT-14` (Core Domain Class Diagram + SRS v1) & TDD #5 on a new branch (`feat/IT-14-srs-and-integration`):**
-  1. Create `docs/uml/class-diagram.md` (core domain classes: `Ticket`, `TicketFactory`, `TicketLifecycleService`, `SlaEvaluationService`, `SlaEvaluation`, enums, exceptions — no framework boilerplate).
-  2. Assemble `docs/srs.md` (Chapter 4 SRS template linking requirements, UML diagrams, glossary, assumptions, and change history).
-  3. Add **TDD #5** (e.g., Audit Trail recording on ticket transitions per `SR-10`) with Red → Green → Refactor commits + `docs/tdd/tdd-05-audit-trail.md`.
-  4. Push branch, open PR #5, and request **Buğra** as reviewer.
+- [x] **Step 1 — Reviewed & merged Yusuf's PR #4 (`feat/IT-19-sla-deadline`)** with a merge commit (no squash). The review points are logged as `OI-01..OI-03` in `docs/srs.md` §9.2: minutes truncation, `HIGH`/`LOW` SLA test coverage, and breach information for tickets resolved late.
+- [x] **Step 2 — `IT-14` & TDD #5 on `feat/IT-14-srs-and-integration`:**
+  1. `docs/uml/class-diagram.md`: Core Domain Class Diagram (Mermaid, members taken from the source).
+  2. `docs/srs.md`: SRS v1.0 (Sommerville Ch. 4 structure) with a traceability matrix, `CONF-03`, open issues, and the Independent Review log (**pending**).
+  3. **TDD #5 Audit Trail (`SR-10` recording half):** RED `acd749f` → GREEN `5496e4d` → REFACTOR `26662de`. Evidence is in `docs/tdd/tdd-05-audit-trail.md` (41/41 tests, domain line coverage 98.0%).
+  4. Pushed the branch, opened PR #5, and requested **Buğra** as reviewer.
+- [ ] **Still open for Alper:**
+  * Arrange the Independent Requirements Review (instructor or peer team) and record its real findings in `docs/srs.md` §10.
+  * Get `CONF-03` (should rejected attempts be audited?) confirmed by the team and the simulated client.
 
 ---
 
