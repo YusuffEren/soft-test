@@ -9,6 +9,7 @@ import java.util.Set;
 public class TicketLifecycleService {
 
     public static final int MIN_RESOLUTION_NOTE_LENGTH = 10;
+    public static final int MAX_REOPEN_COUNT = 2;
 
     private static final Map<TicketStatus, Set<TicketStatus>> ALLOWED_TRANSITIONS = Map.of(
             TicketStatus.OPEN, EnumSet.of(TicketStatus.ASSIGNED),
@@ -74,11 +75,7 @@ public class TicketLifecycleService {
         }
 
         if (targetStatus == TicketStatus.REOPENED) {
-            if (ticket.getReopenCount() >= 2) {
-                throw new ReopenLimitExceededException(
-                        "REOPEN_LIMIT_EXCEEDED: ticket has already been reopened 2 times"
-                );
-            }
+            ensureReopenLimitNotReached(ticket);
             ticket.markReopened();
             return ticket;
         }
@@ -121,6 +118,14 @@ public class TicketLifecycleService {
             }
             default -> throw new UnauthorizedTransitionException(
                     actorRole + " is not authorized to transition ticket to " + targetStatus
+            );
+        }
+    }
+
+    private void ensureReopenLimitNotReached(Ticket ticket) {
+        if (ticket.getReopenCount() >= MAX_REOPEN_COUNT) {
+            throw new ReopenLimitExceededException(
+                    "REOPEN_LIMIT_EXCEEDED: ticket has already been reopened " + MAX_REOPEN_COUNT + " times"
             );
         }
     }
