@@ -3,6 +3,7 @@ package edu.university.helpdesk.config;
 import edu.university.helpdesk.domain.AuditTrail;
 import edu.university.helpdesk.domain.InMemoryAuditTrail;
 import edu.university.helpdesk.domain.InMemoryTicketRepository;
+import edu.university.helpdesk.domain.ServiceDashboardService;
 import edu.university.helpdesk.domain.SlaEvaluationService;
 import edu.university.helpdesk.domain.TicketFactory;
 import edu.university.helpdesk.domain.TicketLifecycleService;
@@ -47,5 +48,13 @@ public class DomainConfig {
     @Bean
     public TicketRepository ticketRepository() {
         return new InMemoryTicketRepository();
+    }
+
+    @Bean
+    public ServiceDashboardService serviceDashboardService(
+            TicketRepository ticketRepository,
+            SlaEvaluationService slaEvaluationService
+    ) {
+        return new ServiceDashboardService(ticketRepository, slaEvaluationService);
     }
 }
