@@ -16,7 +16,7 @@
 
 ## 2. Immediate Handoff Action (Before Passing to Alper)
 1. Open the Pull Request on GitHub:  
-   https://github.com/YusuffEren/softEng/pull/new/feat/IT-10-ticket-validation
+   https://github.com/YusuffEren/soft-test/pull/new/feat/IT-10-ticket-validation
 2. Set PR Title: `IT-10: Ticket creation & validation rules (SR-01, SR-02, SR-08)`
 3. Request **Alper** as reviewer and notify him that it is now his turn (`docs/guides/02-alper-guide.md`).
 4. **Pause here** — wait for Alper and Buğra to complete their turns before starting your next coding branch.

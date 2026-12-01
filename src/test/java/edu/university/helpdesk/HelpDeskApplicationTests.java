@@ -22,6 +22,6 @@ class HelpDeskApplicationTests {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"))
-                .andExpect(jsonPath("$.service").value("it-helpdesk"));
+                .andExpect(jsonPath("$.service").value("soft-test"));
     }
 }

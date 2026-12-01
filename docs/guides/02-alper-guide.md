@@ -8,7 +8,7 @@
 ## 1. What You Must Do Right Now (Step-by-Step)
 
 ### Step 1 — Review & Merge Yusuf's Pull Request (`IT-10`)
-1. Go to GitHub Pull Requests: https://github.com/YusuffEren/softEng/pulls
+1. Go to GitHub Pull Requests: https://github.com/YusuffEren/soft-test/pulls
 2. Open Yusuf's PR: **`IT-10: Ticket creation & validation rules (SR-01, SR-02, SR-08)`** (`feat/IT-10-ticket-validation`).
 3. Verify that GitHub Actions CI is **GREEN**.
 4. Leave at least **1–2 substantive review comments** (check boundary conditions, error messages, test assertions, or `TicketPriority.slaDuration()`).
@@ -18,8 +18,8 @@
 
 ### Step 2 — Pull Latest `main` and Create Your Feature Branch
 ```bash
-git clone https://github.com/YusuffEren/softEng.git   # (if not cloned yet)
-cd softEng
+git clone https://github.com/YusuffEren/soft-test.git   # (if not cloned yet)
+cd soft-test
 git checkout main
 git pull origin main
 git checkout -b feat/IT-13-state-machine

@@ -8,7 +8,7 @@
 ## 1. What You Will Do Next (Right After Alper Opens His PR)
 
 ### Step 1 — Review & Merge Alper's Pull Request (`IT-13`)
-1. Go to GitHub Pull Requests: https://github.com/YusuffEren/softEng/pulls
+1. Go to GitHub Pull Requests: https://github.com/YusuffEren/soft-test/pulls
 2. Open Alper's PR: **`IT-13`** (`feat/IT-13-state-machine`).
 3. Verify GitHub Actions CI is **GREEN** and check that Red/Green/Refactor commits + `docs/tdd/tdd-02-state-machine.md` are present.
 4. Leave at least **1–2 substantive review comments** (check Decision Table rules `R1..R13` in `docs/04-specifications-and-decision-table.md`).
@@ -18,8 +18,8 @@
 
 ### Step 2 — Pull Latest `main` and Create Your Feature Branch
 ```bash
-git clone https://github.com/YusuffEren/softEng.git   # (if not cloned yet)
-cd softEng
+git clone https://github.com/YusuffEren/soft-test.git   # (if not cloned yet)
+cd soft-test
 git checkout main
 git pull origin main
 git checkout -b feat/IT-16-reopen-limit

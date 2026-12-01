@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>edu.university</groupId>
-    <artifactId>it-helpdesk</artifactId>
+    <artifactId>soft-test</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>University IT Help Desk</name>
+    <name>soft-test</name>
     <description>IT Help Desk and Service Request Workflow — Software Engineering Semester Project</description>
 
     <properties>
