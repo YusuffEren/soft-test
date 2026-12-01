@@ -21,13 +21,19 @@ public class TicketLifecycleService {
     );
 
     private final Clock clock;
+    private final AuditTrail auditTrail;
 
     public TicketLifecycleService() {
         this(Clock.systemUTC());
     }
 
     public TicketLifecycleService(Clock clock) {
+        this(clock, new InMemoryAuditTrail());
+    }
+
+    public TicketLifecycleService(Clock clock, AuditTrail auditTrail) {
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
+        this.auditTrail = Objects.requireNonNull(auditTrail, "auditTrail must not be null");
     }
 
     public Ticket assign(Ticket ticket, String actorId, UserRole actorRole, String assigneeId) {
