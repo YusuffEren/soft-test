@@ -73,6 +73,33 @@
                             <goal>report</goal>
                         </goals>
                     </execution>
+                    <!-- OR-02 quality gate: core domain line coverage; fails `verify` (and CI) when below the minimum -->
+                    <execution>
+                        <id>coverage-gate</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>PACKAGE</element>
+                                    <includes>
+                                        <include>edu.university.helpdesk.domain*</include>
+                                        <include>edu.university.helpdesk.service*</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <!-- CONTROLLED FAILURE: deliberately above the real 97.96% to prove the gate blocks CI -->
+                                            <minimum>0.99</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>
