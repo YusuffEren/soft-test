@@ -1,7 +1,19 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** ✅ **Initial Turn Completed — Handing off to Alper**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 3 — Active)**
+
+---
+
+## 0. Rotation 3 — What You Must Do Right Now (After PR #6)
+- [ ] **Step 1 — Review & Merge Buğra's PR #6 (`feat/IT-17-rest-and-sequence`):**
+  1. Verify CI is **GREEN** (61/61 tests). Check the TDD #6 commits: RED (`e774835`), GREEN (`aee24a8`), REFACTOR (`fa58cc8`), and `docs/tdd/tdd-06-dashboard.md`.
+  2. Suggested review focus:
+     * the error codes in `ApiExceptionHandler` against Form-Based Spec #1 (including `REOPEN_LIMIT_EXCEEDED` kept distinct, per your PR #3 note);
+     * the `OI-01` / `OI-03` decisions in `docs/srs.md` §9.2 (the `OI-01` minutes rule is still yours for the ticket detail view);
+     * whether the sequence diagrams (`docs/uml/sequence-diagrams.md`) match the State Diagram from `IT-11`.
+  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Your next work item** per the Kanban board (Week 3), then open the next PR and request **Alper** as reviewer.
 
 ---
 
