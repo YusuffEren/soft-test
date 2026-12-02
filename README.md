@@ -18,6 +18,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Requirements Baseline v1.0 (6 User, 12 System, 4 Measurable NFRs)](docs/03-requirements-baseline.md)
 * [Form-Based Specifications & Decision Table](docs/04-specifications-and-decision-table.md)
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
+* [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)
 * [Kanban Flow Metrics (`IT-12`)](docs/kanban-flow-metrics.md)
@@ -27,7 +28,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Quick Start (Build & Test)
 ```bash
-# Run unit tests and generate JaCoCo coverage report
+# Run unit tests, generate the JaCoCo report and enforce the OR-02 gate (domain line coverage >= 80%)
 ./mvnw clean verify
 
 # Windows PowerShell
