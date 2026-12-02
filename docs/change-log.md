@@ -10,7 +10,8 @@
 
 | Request ID | Date | Requester | Summary | Affected Requirements | Impact | Decision | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CR-01** | 2026-12-02 | Simulated Client (IT Unit Manager) / Course Topic 4 Change Challenge | Introduce **Priority-Based Escalation Policy** for overdue `CRITICAL` and `HIGH` tickets | `SR-09` (v1.0 → v1.1), `SR-11` (v1.0 → v1.1), `UR-05`, `UR-06` | Domain (`TicketPriority`, `SlaEvaluation`, `SlaEvaluationService`, `DashboardSummary`, `ServiceDashboardService`), API (`TicketResponse`), Tests (`SlaEvaluationTest`, `ServiceDashboardTest`, `DashboardApiTest`) | **Approved** | **Implemented & Verified** (`feat/IT-20-escalation-change-challenge`) |
+| **CR-01** | 2026-12-02 | Simulated Client (IT Unit Manager) / Course Topic 4 Change Challenge | Introduce **Priority-Based Escalation Policy** for overdue `CRITICAL` and `HIGH` tickets | `SR-09` (v1.0 → v1.1), `SR-11` (v1.0 → v1.1), `UR-05`, `UR-06` | Domain (`TicketPriority`, `SlaEvaluation`, `SlaEvaluationService`, `DashboardSummary`, `ServiceDashboardService`), API (`TicketResponse`), Tests (`SlaEvaluationTest`, `ServiceDashboardTest`, `DashboardApiTest`) | **Approved** | **Implemented & Verified** (PR #9, `c26e95c`) |
+| **CR-02** | 2026-12-02 | Development Team (from PR #10 Persistence Review Finding) | Enforce **Domain Input Length Bounds** (`note <= 1000`, `userId <= 255`) and map persistence constraint errors to `400 VALIDATION_ERROR` without leaking SQL details | `SR-02` (v1.0 → v1.1), `SR-06` (v1.0 → v1.1), `SR-12` (v1.0 → v1.1) | Domain (`InputLimits`, `TicketFactory`, `TicketLifecycleService`), API (`ApiExceptionHandler`), Tests (`InputLengthLimitTest`, `TicketApiTest`) | **Approved** | **Implemented & Verified** (PR #11, `4fc9108`) |
 
 ---
 
@@ -43,3 +44,21 @@
   * `SlaEvaluationTest.resolvedAndClosedCriticalTicketsAreNeverEscalated` (stopped SLA states never escalate).
   * `ServiceDashboardTest.escalatedCountFollowsCr01PriorityEscalationPolicy` (mixed 4 overdue tickets → `overdueCount = 4`, `escalatedCount = 2`).
 * **Regression Results:** All existing 61 tests plus 5 new escalation tests (**66/66 tests**) pass under `./mvnw clean verify`, and the `OR-02` JaCoCo ≥ 80% domain coverage gate passes.
+
+---
+
+## Detailed Change Record — `CR-02`: Domain Input Length Bounds & Safe Persistence Error Mapping
+
+### 1. Original Criterion (`SR-02`, `SR-06`, `SR-12` v1.0)
+* **`SR-02` / `SR-06` v1.0:** Enforced minimum resolution note length (≥ 10 non-blank characters) and non-blank user IDs, but defined no upper length bounds matching relational database columns.
+* **`SR-12` v1.0:** Required safe error logging without exposing sensitive details, but `ApiExceptionHandler` did not explicitly map database constraint violations (`DataIntegrityViolationException`) away from HTTP `500`.
+
+### 2. Approved Change (`SR-02`, `SR-06`, `SR-12` v1.1)
+* **Reason:** Discovered during PR #10 (`IT-21` JPA persistence review — see `DEF-01` in `docs/defect-log.md`): inputs exceeding PostgreSQL/H2 `VARCHAR` limits (1,000 for notes, 255 for user IDs) caused HTTP `500` at commit instead of clean `400 Bad Request` domain rejections.
+* **New Rule:**
+  * Domain layer (`InputLimits`) enforces `note.trim().length() <= 1000` and `userId.trim().length() <= 255` before any state mutation or persistence call.
+  * `ApiExceptionHandler` maps any residual `DataIntegrityViolationException` to HTTP `400 VALIDATION_ERROR` with a generic safe message and zero SQL details.
+
+### 3. Verification & Regression Results
+* **TDD Trail (PR #11):** `ee89cdd` (RED: 6 failing boundary tests in `InputLengthLimitTest`) → `250a5bc` (GREEN: `InputLimits` + `ApiExceptionHandler` fix).
+* **Regression Results:** All **89/89 tests** (unit, JPA/H2 integration, PostgreSQL 16 integration, and 3 HTTP acceptance tests) pass in GitHub Actions CI run `46925637345` with **98.8% domain line coverage**.

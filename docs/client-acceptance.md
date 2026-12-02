@@ -1,0 +1,38 @@
+# Simulated Client Acceptance & Usability Review (`docs/client-acceptance.md`)
+
+**Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
+**Client Mode:** **Simulated Client** — University IT Support Unit Manager *(explicitly labeled as simulated per Section 2; no real organizational sign-off is fabricated)*  
+**Review Date:** 2026-12-02 (Week 5 Checkpoint)  
+**Participants:** Yusuf (Coordinator), Alper, Buğra, Simulated Client Role
+
+---
+
+## 1. Acceptance Checklist Against Core User Requirements
+
+| Req ID | Capability | Automated Verification Evidence | Simulated Client Verdict |
+| :--- | :--- | :--- | :--- |
+| **UR-01** | Submit & classify IT tickets (`SR-01`, `SR-02` v1.1) | `TicketCreationTest` (8), `InputLengthLimitTest` (6), `TicketApiTest`, `Scenario1NormalLifecycleAcceptanceTest` | ✅ **Accepted** |
+| **UR-02** | Manager-only assignment to technicians (`SR-03`) | `TicketLifecycleTest` (11), `Scenario1` & `Scenario2` Acceptance Tests | ✅ **Accepted** |
+| **UR-03** | Controlled lifecycle, role checks, mandatory resolution notes & audit trail (`SR-04..06`, `SR-10`) | `TicketLifecycleTest`, `TicketAuditTrailTest` (7), `TicketPersistenceIntegrationTest` & `TicketPersistencePostgresTest` | ✅ **Accepted** |
+| **UR-04** | Fair reopening limit (`reopenCount < 2`, `SR-07`) | `TicketReopenLimitTest` (7), `Scenario3BoundariesAndConcurrencyAcceptanceTest` | ✅ **Accepted** |
+| **UR-05** | Deterministic UTC SLA deadlines & CR-01 Priority Escalation (`SR-08`, `SR-09` v1.1) | `SlaEvaluationTest` (11), `Scenario3BoundariesAndConcurrencyAcceptanceTest` | ✅ **Accepted** |
+| **UR-06** | Service dashboard summary & filters including escalated count (`SR-11` v1.1) | `ServiceDashboardTest` (7), `DashboardApiTest` (3), Docker smoke test (30 seeded tickets) | ✅ **Accepted** |
+
+---
+
+## 2. Non-Functional Requirements (NFR) Verification Status
+
+| NFR ID | Target | Current Status | Evidence / Remaining Action |
+| :--- | :--- | :--- | :--- |
+| **NFR-01** | `GET /api/dashboard` p95 ≤ 200 ms (10 concurrent requests, 1,000 synthetic tickets in Docker) | ⏳ **Scheduled (Buğra, Week 5)** | `SEED_TICKET_COUNT=1000` is ready in `docker-compose.yml`; benchmark script & results to be added before `v1.0.0`. |
+| **NFR-02** | 0% flakiness across repeated runs via injected UTC `Clock` | ✅ **Verified** | 0 flaky failures across all GitHub Actions CI runs (latest: `46925637345`, 89/89 passing, microsecond clock aligned with PostgreSQL). |
+| **NFR-03** | 100% unauthorized transitions return `403 Forbidden` with 0 state mutations | ✅ **Verified** | Verified across `TicketLifecycleTest`, `TicketApiTest`, and `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`. |
+| **NFR-04** | Independent developer clones, starts via Setup Guide, creates & resolves 1 ticket in ≤ 15 min | ⏳ **Scheduled (Alper, Week 5)** | `docs/setup-guide.md` delivered in PR #11; Alper will execute and time the independent setup trial on a clean clone. |
+
+---
+
+## 3. Usability Feedback & Honest Unresolved Limitations
+1. **API-First Interface (No Graphical Web UI):** The MVP exposes clean JSON REST endpoints (`POST/GET/PATCH /api/tickets`, `GET /api/dashboard`, `GET /api/health`) verified via `curl`/PowerShell and automated HTTP tests. Practical effect: IT staff without a GUI client must interact via HTTP/CLI or an API client; a web frontend is explicitly deferred outside the 6-week MVP.
+2. **Synthetic Role Headers / Body Fields (No Campus SSO/LDAP):** Caller identity and role (`actorId`, `actorRole`) are passed explicitly in request payloads rather than verified via JWT/SSO (`R-09`, accepted for MVP). Practical effect: the system is suitable for local/course test environments only, not public internet exposure.
+3. **Database Schema Management & Rollback (`R-06` follow-up):** Currently uses Hibernate DDL (`ddl-auto=update`) for the local test Compose stack. Buğra will introduce versioned migrations or explicit DB compatibility/rollback steps during the Week 5 Rollback & Recovery Rehearsal.
+4. **Pending Independent Requirements Review (`R-10`):** Alper will record the instructor/peer-team independent requirements review in `docs/srs.md` §10 before final submission.
