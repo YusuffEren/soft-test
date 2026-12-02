@@ -22,7 +22,8 @@ public class SlaEvaluationService {
         }
         Instant now = clock.instant();
         boolean overdue = now.isAfter(deadline);
+        boolean escalated = ticket.getPriority().isEscalated(now, deadline);
         long minutes = Duration.between(now, deadline).toMinutes();
-        return new SlaEvaluation(deadline, overdue, minutes);
+        return new SlaEvaluation(deadline, overdue, escalated, minutes);
     }
 }

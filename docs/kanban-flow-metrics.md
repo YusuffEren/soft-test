@@ -35,3 +35,16 @@
   1. **Strict Pre-Merge Review Gate:** Never merge a PR before the assigned peer leaves a substantive review and approves (already applied successfully on PR #2 and PR #3).
   2. **Follow-Up Hardening:** Address Alper's PR #1 review suggestions in `TicketCreationTest` during `IT-19` so review feedback visibly translates into code/test improvements.
   3. **Track Before/After Metrics:** Compare Rotation 2 (`IT-19`, `IT-14`, `IT-17`) review wait time and pre-merge review compliance as **Process Improvement #1** in Week 4.
+
+---
+
+## 4. Process Improvement #1 — Before-and-After Evidence (Rotation 1 vs. Rotation 2)
+
+| Metric | Before (Rotation 1: PR #1–#2) | After (Rotation 2: PR #3–#6 & #8) | Evidence / Notes |
+| :--- | :--- | :--- | :--- |
+| **Pre-Merge Peer Review Compliance** | **50%** (PR #1 merged before review; post-merge review added later) | **100%** (all PRs reviewed & approved before merge) | GitHub PR #3, #4, #5, #6, #8 review trails |
+| **Max `In Review` Wait Time** | **~18 hours** (PR #2 waiting overnight) | **< 30 minutes** on PRs #3–#5; timely cross-review on PR #6 & #8 | PR timestamps & `docs/risk-register.md` (`R-04`) |
+| **Automated Coverage Enforcement** | Manual JaCoCo inspection only (CI could pass at 0% coverage) | **Automated `OR-02` ≥ 80% CI Gate** (`jacoco:check`) | PR #8 (`16d11f6`, `docs/ci-evidence.md`) |
+| **WIP Limit Breaches** | 0 | 0 | `In Progress` ≤ 3, `In Review` ≤ 2 maintained |
+
+* **Conclusion:** Introducing explicit turn-by-turn handoff guides (`docs/guides/`) and enforcing pre-merge review + automated CI coverage gating eliminated premature merges and cut review wait times significantly.

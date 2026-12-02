@@ -22,6 +22,7 @@ public record TicketResponse(
         Instant createdAt,
         Instant slaDeadline,
         boolean overdue,
+        boolean escalated,
         String resolutionNote,
         Instant resolvedAt
 ) {
@@ -39,6 +40,7 @@ public record TicketResponse(
                 ticket.getCreatedAt(),
                 ticket.getSlaDeadline(),
                 sla.overdue(),
+                sla.escalated(),
                 ticket.getResolutionNote(),
                 ticket.getResolvedAt()
         );

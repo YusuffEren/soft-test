@@ -113,4 +113,73 @@ class SlaEvaluationTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("ticket");
     }
+
+    // --- CR-01 Priority-Based Escalation Policy (SR-09 v1.1) ---
+
+    private Ticket ticketWithPriority(TicketPriority priority, TicketStatus status) {
+        return new Ticket(
+                UUID.randomUUID(),
+                "Classroom network drop",
+                "Switch port drops packets during morning lecture",
+                TicketCategory.NETWORK,
+                priority,
+                "student1",
+                status,
+                0,
+                CREATED_AT,
+                CREATED_AT.plus(priority.slaDuration())
+        );
+    }
+
+    @Test
+    void criticalTicketEscalatesImmediatelyWhenStrictlyOverdue() {
+        Clock clock = Clock.fixed(CRITICAL_DEADLINE.plusMillis(1), ZoneOffset.UTC);
+        SlaEvaluation result = new SlaEvaluationService(clock).evaluate(ticketWithPriority(TicketPriority.CRITICAL, TicketStatus.IN_PROGRESS));
+
+        assertThat(result.overdue()).isTrue();
+        assertThat(result.escalated()).isTrue();
+    }
+
+    @Test
+    void highPriorityTicketDoesNotEscalateBefore60MinutesOverdueAndEscalatesAt60Minutes() {
+        Instant highDeadline = CREATED_AT.plus(TicketPriority.HIGH.slaDuration()); // 18:00:00Z
+        Ticket ticket = ticketWithPriority(TicketPriority.HIGH, TicketStatus.IN_PROGRESS);
+
+        // 59m 59s overdue -> overdue = true, escalated = false
+        SlaEvaluation beforeThreshold = new SlaEvaluationService(
+                Clock.fixed(highDeadline.plusSeconds(59 * 60 + 59), ZoneOffset.UTC)
+        ).evaluate(ticket);
+        assertThat(beforeThreshold.overdue()).isTrue();
+        assertThat(beforeThreshold.escalated()).isFalse();
+
+        // Exact 60m 00s overdue -> overdue = true, escalated = true
+        SlaEvaluation atThreshold = new SlaEvaluationService(
+                Clock.fixed(highDeadline.plusSeconds(60 * 60), ZoneOffset.UTC)
+        ).evaluate(ticket);
+        assertThat(atThreshold.overdue()).isTrue();
+        assertThat(atThreshold.escalated()).isTrue();
+    }
+
+    @Test
+    void mediumAndLowPriorityTicketsNeverAutoEscalateEvenWhenOverdue() {
+        Clock farFutureClock = Clock.fixed(Instant.parse("2026-12-10T00:00:00Z"), ZoneOffset.UTC);
+        SlaEvaluationService service = new SlaEvaluationService(farFutureClock);
+
+        SlaEvaluation medium = service.evaluate(ticketWithPriority(TicketPriority.MEDIUM, TicketStatus.OPEN));
+        SlaEvaluation low = service.evaluate(ticketWithPriority(TicketPriority.LOW, TicketStatus.OPEN));
+
+        assertThat(medium.overdue()).isTrue();
+        assertThat(medium.escalated()).isFalse();
+        assertThat(low.overdue()).isTrue();
+        assertThat(low.escalated()).isFalse();
+    }
+
+    @Test
+    void resolvedAndClosedCriticalTicketsAreNeverEscalated() {
+        Clock clock = Clock.fixed(Instant.parse("2026-12-01T15:00:00Z"), ZoneOffset.UTC);
+        SlaEvaluationService service = new SlaEvaluationService(clock);
+
+        assertThat(service.evaluate(ticketWithPriority(TicketPriority.CRITICAL, TicketStatus.RESOLVED)).escalated()).isFalse();
+        assertThat(service.evaluate(ticketWithPriority(TicketPriority.CRITICAL, TicketStatus.CLOSED)).escalated()).isFalse();
+    }
 }

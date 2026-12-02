@@ -1,11 +1,23 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** ✅ **Rotation 2 Completed — Handing off to Buğra (PR #5 `feat/IT-14-srs-and-integration`)**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 3 — Active)**
 
 ---
 
-## 0. Rotation 2 — Completed
+## 0. Rotation 3 — What You Must Do Right Now (Week 4)
+- [ ] **Step 1 — Review & Merge Open PRs (`#7` and `#9`):**
+  1. Review & merge Buğra's **PR #7** (`IT-09: Risk register & Week 2 feasibility notes`).
+  2. Review & merge Yusuf's **PR #9** (`feat/IT-20-escalation-change-challenge`: CR-01 Escalation Policy, Week 3 Progress Report, Process Improvement #1) using **"Create a merge commit"**.
+- [ ] **Step 2 — Start Week 4 QA & Persistence Tasks on a new branch (`feat/IT-21-integration-and-fault-injection`):**
+  1. Add **3 Persistence Integration Tests** (e.g., Spring Data JPA + H2/PostgreSQL persistence verifying tickets & audit entries survive across repository boundaries per `SR-10`).
+  2. Run the **Fault Injection Experiment** (Section 7): intentionally break 1 core rule in an isolated working copy, capture the JUnit test failure output, restore the fix, capture the passing run, and document it in `docs/testing/fault-injection.md`.
+  3. Complete the **Independent Requirements Review** (`docs/srs.md` §10, closing `R-10`), confirm `CONF-03`, and bump `docs/srs.md` to v1.1 reflecting `CR-01`.
+  4. Push branch, open PR #10, and hand off to **Buğra** for Docker Compose + Acceptance Tests + Rollback Rehearsal.
+
+---
+
+## 0b. Rotation 2 — Completed
 - [x] Rotation 1 Complete: Reviewed PR #1 (`IT-10`) and merged PR #2 (`IT-13` TDD #2).
 - [x] **Step 1 — Reviewed & merged Yusuf's PR #4 (`feat/IT-19-sla-deadline`)** with a merge commit (no squash). The review points are logged as `OI-01..OI-03` in `docs/srs.md` §9.2: minutes truncation, `HIGH`/`LOW` SLA test coverage, and breach information for tickets resolved late.
 - [x] **Step 2 — `IT-14` & TDD #5 on `feat/IT-14-srs-and-integration`:**
