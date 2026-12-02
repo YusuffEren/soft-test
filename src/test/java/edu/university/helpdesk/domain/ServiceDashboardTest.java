@@ -132,5 +132,21 @@ class ServiceDashboardTest {
 
         assertThat(summary.totalTickets()).isEqualTo(1);
         assertThat(summary.overdueCount()).isEqualTo(1);
+        assertThat(summary.escalatedCount()).isEqualTo(1);
+    }
+
+    @Test
+    void escalatedCountFollowsCr01PriorityEscalationPolicy() {
+        // NOW = 12:00:01Z
+        store(TicketPriority.CRITICAL, TicketStatus.IN_PROGRESS, TEN_AM);                  // 1s overdue -> overdue & escalated
+        store(TicketPriority.HIGH, TicketStatus.OPEN, Instant.parse("2026-12-01T03:00:00Z")); // deadline 11:00 -> 60m1s overdue -> escalated
+        store(TicketPriority.HIGH, TicketStatus.OPEN, Instant.parse("2026-12-01T03:30:00Z")); // deadline 11:30 -> 30m1s overdue -> overdue, NOT escalated
+        store(TicketPriority.LOW, TicketStatus.OPEN, Instant.parse("2026-11-20T00:00:00Z"));  // overdue, NEVER escalated
+
+        DashboardSummary summary = dashboardService.summarize(null, null);
+
+        assertThat(summary.totalTickets()).isEqualTo(4);
+        assertThat(summary.overdueCount()).isEqualTo(4);
+        assertThat(summary.escalatedCount()).isEqualTo(2);
     }
 }

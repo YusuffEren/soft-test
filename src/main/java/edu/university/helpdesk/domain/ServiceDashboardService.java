@@ -9,8 +9,8 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * SR-11 service dashboard. Overdue uses the SR-09 rule via {@link SlaEvaluationService}, so the dashboard
- * and ticket detail reads can never disagree about which tickets are overdue.
+ * SR-11 v1.1 service dashboard. Overdue and escalation use SR-09 v1.1 via {@link SlaEvaluationService},
+ * so dashboard and ticket detail reads never disagree.
  */
 public class ServiceDashboardService {
 
@@ -32,15 +32,19 @@ public class ServiceDashboardService {
                 .filter(matches(priorityFilter, Ticket::getPriority))
                 .toList();
 
-        long overdueCount = tickets.stream()
-                .filter(ticket -> slaEvaluationService.evaluate(ticket).overdue())
-                .count();
+        List<SlaEvaluation> evaluations = tickets.stream()
+                .map(slaEvaluationService::evaluate)
+                .toList();
+
+        long overdueCount = evaluations.stream().filter(SlaEvaluation::overdue).count();
+        long escalatedCount = evaluations.stream().filter(SlaEvaluation::escalated).count();
 
         return new DashboardSummary(
                 tickets.size(),
                 countBy(tickets, TicketStatus.class, Ticket::getStatus),
                 countBy(tickets, TicketPriority.class, Ticket::getPriority),
-                overdueCount
+                overdueCount,
+                escalatedCount
         );
     }
 

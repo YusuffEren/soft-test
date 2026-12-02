@@ -44,7 +44,8 @@ class DashboardApiTest {
                 .andExpect(jsonPath("$.countByStatus.CLOSED").value(0))
                 .andExpect(jsonPath("$.countByPriority.HIGH").value(2))
                 .andExpect(jsonPath("$.countByPriority.LOW").value(1))
-                .andExpect(jsonPath("$.overdueCount").value(0));
+                .andExpect(jsonPath("$.overdueCount").value(0))
+                .andExpect(jsonPath("$.escalatedCount").value(0));
     }
 
     @Test
