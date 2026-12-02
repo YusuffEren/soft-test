@@ -36,7 +36,7 @@ Alper follows these rules for his own work. They are **proposed for the whole te
 | Buğra Uzun | 3 | 0 |
 | Yusuf Eren Bozkurt | 22 | 0 |
 
-Alper's 7 commits without a trailer are 3 GitHub merge commits (PR #4, #7, #9) and the 4 `IT-13` TDD #2 commits (`f79d11c`, `58a4e7e`, `d1c04d5`, `1ff3810`). All 31 trailers name `Claude Opus 5.5 <noreply@anthropic.com>`. A missing trailer does not prove that no AI was used, and a trailer does not say how much of the commit is AI-written; §1.2 is the authoritative description for each member.
+Alper's 7 commits without a trailer are 3 GitHub merge commits (PR #4, #7, #9) and the 4 `IT-13` TDD #2 commits (`f79d11c`, `58a4e7e`, `d1c04d5`, `1ff3810`); Alper states that `IT-13` was done without AI assistance. All 31 trailers name `Claude Opus 5.5 <noreply@anthropic.com>`. A missing trailer does not prove that no AI was used, and a trailer does not say how much of the commit is AI-written; §1.2 is the authoritative description for each member.
 
 Command used: `git log origin/main --format='%an|%(trailers:key=Co-Authored-By,valueonly)'`.
 
