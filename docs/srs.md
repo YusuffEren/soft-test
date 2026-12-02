@@ -1,9 +1,9 @@
-# Software Requirements Specification (SRS) v1.1
+# Software Requirements Specification (SRS) v1.2
 
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
-**Work Items:** `IT-14` (v1.0), `IT-21` (v1.1)  
+**Work Items:** `IT-14` (v1.0), `IT-21` (v1.1), `IT-24` (v1.2)  
 **Editor:** Alper (Requirements Engineering lead); contributors Yusuf, Buğra  
-**Status:** Draft v1.1 (includes `CR-01`), awaiting Independent Requirements Review (see §10)  
+**Status:** Draft v1.2 (includes `CR-01` and `CR-02`), awaiting Independent Requirements Review (see §10)  
 **Structure:** follows the requirements document structure from Sommerville, *Software Engineering*, Chapter 4 (Preface, Introduction, Glossary, User Requirements Definition, System Architecture, System Requirements Specification, System Models, System Evolution, Appendices, Index).
 
 > This SRS assembles and links the team's existing requirement artifacts. The requirement tables themselves live in the baseline documents and are **referenced, not copied**, so there is one source of truth for each requirement.
@@ -130,7 +130,7 @@ Precise operation contracts and the authorization matrix are in:
 | `SR-10` | `AuditTrail`, `AuditEntry`, `TicketLifecycleService.recordTransition`; `JpaTicketRepository`, `JpaAuditTrail`, `TicketEntity`, `AuditEntryEntity` | `TicketAuditTrailTest` (TDD #5), `TicketPersistenceIntegrationTest`, `TicketRestartPersistenceTest` (`IT-21`), `TicketPersistencePostgresTest` (`IT-22`) | ✅ Recording + persistence on H2 and PostgreSQL 16 (state survives a restart on a file database) |
 | `SR-11` v1.1 | `ServiceDashboardService.summarize`, `DashboardSummary` (`escalatedCount`), `GET /api/dashboard` | `ServiceDashboardTest`, `DashboardApiTest` (TDD #6 + `CR-01`), `Scenario3BoundariesAndConcurrencyAcceptanceTest` (PostgreSQL) | ✅ |
 | `SR-12` v1.1 | `HealthController`; `ApiExceptionHandler` (`CR-02`) | `HelpDeskApplicationTests` (`GET /api/health`), setup guide smoke check | ✅ Health endpoint. The `DataIntegrityViolationException` → `400` mapping is a safety net with no direct test, because `InputLimits` rejects the known cases first |
-| UR-01..UR-06 (acceptance) | Scenarios 1–3 over real HTTP + PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
+| Scenarios 1–3 (acceptance) | Normal lifecycle; unauthorized and invalid transitions; SLA and reopen-limit boundaries plus concurrent requests. Run over real HTTP against PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
 | `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
 | `NFR-03` | `ensureAuthorized`, guards before mutation, transactional status change | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketPersistenceIntegrationTest.rejectedTransitionsLeaveTheDatabaseUnchanged` (row version and audit rows unchanged after `403`/`400`/`409`) | 🟡 Full 3 × 6 role/state suite pending |
 | `NFR-01`, `NFR-04` | — | Benchmark (Week 3/5), Independent Setup Trial (Week 5) | ⏳ Planned |
@@ -149,7 +149,7 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 ---
 
 ## 8. System Evolution
-* **✅ Change Challenge #1, `CR-01` Priority-Based Escalation Policy (Week 3, implemented).** See the [Change Log](change-log.md). This SRS and the class diagram are at v1.1. The baseline table, Form-Based Spec #2 and the state diagram note still have to be updated to v1.1 (raised in the PR #9 review).
+* **✅ Change Challenge #1, `CR-01` Priority-Based Escalation Policy (Week 3, implemented).** See the [Change Log](change-log.md). This SRS (now v1.2) and the class diagram reflect `CR-01`. The baseline table, Form-Based Spec #2 and the state diagram note still have to be updated to v1.1 (raised in the PR #9 review).
 * **✅ Persistence (Week 4, `IT-21`, `IT-22`).** JPA adapters for `Ticket` and `AuditTrail` complete `SR-10` on H2 and on PostgreSQL 16 (Docker Compose).
 * **✅ Change #2, `CR-02` Domain Input Length Bounds (Week 4–5, implemented in PR #11).** It came from a real review finding (`DEF-01`). This SRS is at v1.2 for `SR-02`, `SR-06` and `SR-12`; the baseline table still shows v1.0 for these.
 * **Deferred (out of MVP scope per the Proposal):** SSO/LDAP integration and email/SMS notifications.

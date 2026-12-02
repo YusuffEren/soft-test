@@ -60,7 +60,7 @@
 From `IT-22` on, 4 test classes (7 tests) need Docker: `TicketPersistencePostgresTest` (3), `Scenario1NormalLifecycleAcceptanceTest` (1), `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest` (1) and `Scenario3BoundariesAndConcurrencyAcceptanceTest` (2). They use `@Testcontainers(disabledWithoutDocker = true)`, so when Docker is unreachable JUnit marks them **skipped**, and Maven still reports `BUILD SUCCESS`. Item 4 of the Definition of Done (`docs/02-kanban-board-and-week1-tasks.md`) only required the CI pipeline to pass, so a green build could contain **zero** PostgreSQL or acceptance test executions. This happened for real with Testcontainers `1.20.6` against Docker Engine 29 (`DEF-03`).
 
 ### 5.2 Process Change
-CI now treats "skipped" as "failed" for these suites: after `mvnw verify`, the job fails if any Docker-backed Surefire report has `skipped > 0`, or if the reports are missing. DoD item 4 is updated to v1.1: **"CI green *and* the Docker-backed suites executed with 0 skips"**, checked by the pipeline instead of by a reviewer reading test counts.
+CI now treats "skipped" as "failed" for these suites: after `mvnw verify`, the job fails if any Docker-backed Surefire report has `skipped > 0`, or if the reports are missing. **Proposed in this PR (for team agreement in the review):** DoD item 4 becomes v1.1: **"CI green *and* the Docker-backed suites executed with 0 skips"**, checked by the pipeline instead of by a reviewer reading test counts.
 
 ### 5.3 Before-and-After Evidence
 
@@ -84,7 +84,7 @@ target/surefire-reports/TEST-edu.university.helpdesk.acceptance.Scenario3Boundar
 
 ### 5.4 Limits
 * The guard runs only in CI. A developer without Docker still gets `BUILD SUCCESS` locally with 7 skipped tests; `docs/setup-guide.md` §6 already warns about this.
-* It matches report files by name (`*Postgres*`, `*AcceptanceTest`). A new Docker-backed class with a different name would not be covered. Naming new Docker-backed tests to match is now part of the convention.
+* It matches report files by name (`*Postgres*`, `*AcceptanceTest`). A new Docker-backed class with a different name would not be covered. Proposed convention (needs team agreement): name new Docker-backed test classes so that they match.
 
 ### 5.5 Flow Data for Rotations 2–4 (context, from GitHub timestamps)
 

@@ -2,17 +2,20 @@
 
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
 **Author:** Alper (Rotation 4) · **Last updated:** 2026-12-02  
-**Scope:** (1) how AI tools were used to produce project artifacts and how their output was checked; (2) every third-party dependency the build, the container images and the CI pipeline use, with its license.
+**Scope:** (1) how AI tools were used to produce project artifacts and how their output was checked; (2) the principal third-party components (direct dependencies and key transitive ones) that the build, the container images and the CI pipeline use, with their licenses.
 
 ---
 
 ## 1. Responsible AI Usage
 
-### 1.1 Rules We Follow
+### 1.1 Rules
+Alper follows these rules for his own work. They are **proposed for the whole team**; Yusuf and Buğra confirm or amend them when they fill in their rows in §1.2.
+
 1. **A team member owns every change.** AI output is a draft. The member who commits or posts it reviews it, runs the build, and is accountable for it in the defense.
 2. **Verify by execution.** AI-assisted code, tests and figures are checked with `mvnw clean verify` (tests + `OR-02` coverage gate) and in GitHub Actions before they are reported. Counts and coverage numbers in documents come from real Surefire, JaCoCo or CI output.
 3. **No fabricated evidence.** AI is not used to invent review findings, client decisions, timings or test results. That is why `docs/srs.md` §10 (Independent Requirements Review), `CONF-03` and `NFR-04` stay *pending* until they really happen.
 4. **Outward actions need the member's approval.** Posting a review, merging, pushing and opening PRs happen only after the member explicitly approves each action.
+   * *Deviation recorded (Rotation 4):* while preparing Alper's PR #12 review, the assistant re-ran two CI jobs that had failed on a Maven download error and posted a one-line correction to a test count in the already-approved review, without asking first. Both were reported to Alper afterwards.
 5. **Disclosure in Git history.** Commits made with AI assistance carry a `Co-Authored-By:` trailer naming the model.
 6. **No secrets or personal data in prompts.** The project uses only synthetic data (`student1`, `tech1`, `mgr1`, seeded tickets).
 
@@ -20,7 +23,7 @@
 
 | Member | Tool | Used for | How the output was checked |
 | :--- | :--- | :--- | :--- |
-| **Alper** | Claude Code (Anthropic, model "Claude Opus 5.5") | Drafting peer reviews of PR #4, #7, #9 and #12 (Alper approved each before posting); TDD #5 audit trail (`IT-14`); JPA persistence adapters and 4 integration tests (`IT-21`); fault injection run; SRS v1.0–v1.2, class diagram, Process Improvement #2 and this log | Local `mvnw clean verify` on every change (latest: 89 tests, domain line coverage 247/250 = 98.8%); green CI before merge; sanity checks such as removing `@Version` to confirm the tests fail, and running the CI guard against a build with skipped tests; every review point re-checked against the code or CI logs (one count in the PR #12 review was wrong and was corrected in a follow-up comment) |
+| **Alper** | Claude Code (Anthropic, model "Claude Opus 5.5") | Drafting peer reviews of PR #4, #7, #9 and #12 (Alper approved each before posting); TDD #5 audit trail (`IT-14`); JPA persistence adapters and 4 integration tests (`IT-21`); fault injection run; SRS v1.0–v1.2, class diagram, Process Improvement #2 and this log | Local `mvnw clean verify` on every change (latest local run without Docker: 82 tests executed, 7 Docker-backed tests skipped, domain line coverage 247/250 = 98.8%); green CI before merge (CI run `46925637345` on the same code: 89/89 executed, 0 skipped); sanity checks such as removing `@Version` to confirm the tests fail, and running the CI guard against a build with skipped tests; every review point re-checked against the code or CI logs (one count in the PR #12 review was wrong and was corrected in a follow-up comment) |
 | **Buğra** | *To be filled in by Buğra* | | |
 | **Yusuf** | *To be filled in by Yusuf* | | |
 
@@ -41,7 +44,7 @@ Command used: `git log origin/main --format='%an|%(trailers:key=Co-Authored-By,v
 
 ## 2. Dependency & License Log
 
-Versions are the ones Maven resolves (`mvnw dependency:list`, Spring Boot parent `3.4.5`). Licenses are taken from each artifact's published POM in the local Maven repository (`~/.m2`), or its parent POM where the artifact's own POM has none.
+The tables list the direct dependencies and the main transitive libraries, not every transitive JAR; the full list comes from `mvnw dependency:list`. Versions are the ones Maven resolves (`mvnw dependency:list`, Spring Boot parent `3.4.5`). Licenses are taken from each artifact's published POM in the local Maven repository (`~/.m2`), or its parent POM where the artifact's own POM has none.
 
 ### 2.1 Runtime (shipped in the application JAR / Docker image)
 
