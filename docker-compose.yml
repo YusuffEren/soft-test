@@ -1,0 +1,35 @@
+# Local test deployment (IT-22): the help desk app + PostgreSQL + synthetic seed data.
+# Start:  docker compose up --build -d     Stop: docker compose down     Reset data: docker compose down -v
+# Local use only: the database is reachable only on the internal Compose network (no published port) and
+# holds synthetic data, so it uses trust authentication instead of a stored password.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: helpdesk
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk -d helpdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: soft-test:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/helpdesk
+      SPRING_DATASOURCE_USERNAME: helpdesk
+      SPRING_PROFILES_ACTIVE: seed
+      HELPDESK_SEED_TICKET_COUNT: ${SEED_TICKET_COUNT:-30}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  db-data:
