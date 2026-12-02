@@ -1,19 +1,20 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 3 — Active)**
+**Current Turn Status:** ✅ **Rotation 3 delivered — PR #10 open for Buğra** (Independent Review and `CONF-03` still open, see below)
 
 ---
 
-## 0. Rotation 3 — What You Must Do Right Now (Week 4)
-- [ ] **Step 1 — Review & Merge Open PRs (`#7` and `#9`):**
-  1. Review & merge Buğra's **PR #7** (`IT-09: Risk register & Week 2 feasibility notes`).
-  2. Review & merge Yusuf's **PR #9** (`feat/IT-20-escalation-change-challenge`: CR-01 Escalation Policy, Week 3 Progress Report, Process Improvement #1) using **"Create a merge commit"**.
-- [ ] **Step 2 — Start Week 4 QA & Persistence Tasks on a new branch (`feat/IT-21-integration-and-fault-injection`):**
-  1. Add **3 Persistence Integration Tests** (e.g., Spring Data JPA + H2/PostgreSQL persistence verifying tickets & audit entries survive across repository boundaries per `SR-10`).
-  2. Run the **Fault Injection Experiment** (Section 7): intentionally break 1 core rule in an isolated working copy, capture the JUnit test failure output, restore the fix, capture the passing run, and document it in `docs/testing/fault-injection.md`.
-  3. Complete the **Independent Requirements Review** (`docs/srs.md` §10, closing `R-10`), confirm `CONF-03`, and bump `docs/srs.md` to v1.1 reflecting `CR-01`.
-  4. Push branch, open PR #10, and hand off to **Buğra** for Docker Compose + Acceptance Tests + Rollback Rehearsal.
+## 0. Rotation 3 — Week 4
+- [x] **Step 1 — Reviewed & merged PR #7 (`IT-09`, Buğra) and PR #9 (`CR-01`, Yusuf)** with merge commits.
+- [x] **Step 2 — `feat/IT-21-integration-and-fault-injection`:**
+  1. **Persistence + 4 integration tests (`SR-10`):** JPA adapters (`persistence` package) on embedded H2, transactional status changes, and `@Version` optimistic locking. Tests: `TicketPersistenceIntegrationTest` (3) and `TicketRestartPersistenceTest` (1). Result: 72/72 tests, domain line coverage 98.8%.
+  2. **Fault injection:** `docs/testing/fault-injection.md`. The `SR-07` boundary `>=` → `>` was caught by 6 tests; the restored run is green.
+  3. **SRS v1.1** reflecting `CR-01`, with `OI-06` logged. The class diagram is updated to v1.1.
+  4. Pushed the branch, opened PR #10, and requested **Buğra** as reviewer.
+- [ ] **Still open for Alper:**
+  * **Independent Requirements Review** (`docs/srs.md` §10, `R-10`): arrange it with the instructor or a peer team and record the real findings.
+  * **`CONF-03`**: get the team or simulated-client decision and record it in `docs/srs.md` §9.1.
 
 ---
 
