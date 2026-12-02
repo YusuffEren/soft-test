@@ -6,6 +6,7 @@ import edu.university.helpdesk.domain.ResolutionNoteRequiredException;
 import edu.university.helpdesk.domain.TicketNotFoundException;
 import edu.university.helpdesk.domain.TicketValidationException;
 import edu.university.helpdesk.domain.UnauthorizedTransitionException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -62,6 +63,13 @@ public class ApiExceptionHandler {
     ResponseEntity<ApiError> concurrentUpdate(OptimisticLockingFailureException ex) {
         return error(HttpStatus.CONFLICT, "CONCURRENT_UPDATE",
                 "The ticket was changed by another request; reload it and try again");
+    }
+
+    // Safety net: a database constraint (e.g. column length) must never surface as a 500. Domain validation
+    // (InputLimits) normally rejects such input first. The SQL detail is not returned to the client (SR-12).
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ResponseEntity<ApiError> dataIntegrity(DataIntegrityViolationException ex) {
+        return error(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Request violates a data constraint");
     }
 
     private static ResponseEntity<ApiError> error(HttpStatus status, String code, String message) {

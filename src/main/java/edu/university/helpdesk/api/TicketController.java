@@ -1,5 +1,6 @@
 package edu.university.helpdesk.api;
 
+import edu.university.helpdesk.domain.InputLimits;
 import edu.university.helpdesk.domain.SlaEvaluationService;
 import edu.university.helpdesk.domain.Ticket;
 import edu.university.helpdesk.domain.TicketFactory;
@@ -76,6 +77,7 @@ public class TicketController {
             // OI-05: actorId is required by Form-Based Spec #1; enforced at the REST boundary.
             throw new TicketValidationException("actorId is required");
         }
+        InputLimits.requireMaxLength(request.actorId(), "actorId", InputLimits.MAX_USER_ID_LENGTH);
 
         Ticket ticket = findTicket(ticketId);
         if (request.targetStatus() == TicketStatus.ASSIGNED) {

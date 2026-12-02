@@ -119,6 +119,7 @@ public class TicketLifecycleService {
     }
 
     private String normalizeOptionalNote(String note) {
+        InputLimits.requireMaxLength(note, "Note", InputLimits.MAX_NOTE_LENGTH);
         return note == null || note.isBlank() ? null : note.trim();
     }
 
@@ -174,6 +175,7 @@ public class TicketLifecycleService {
                     "Resolution note must be non-blank and at least " + MIN_RESOLUTION_NOTE_LENGTH + " characters"
             );
         }
+        InputLimits.requireMaxLength(note, "Resolution note", InputLimits.MAX_NOTE_LENGTH);
         return note.trim();
     }
 
@@ -181,6 +183,7 @@ public class TicketLifecycleService {
         if (assigneeId == null || assigneeId.isBlank()) {
             throw new TicketValidationException("Ticket assignee is required");
         }
+        InputLimits.requireMaxLength(assigneeId, "Ticket assignee", InputLimits.MAX_USER_ID_LENGTH);
         return assigneeId.trim();
     }
 }

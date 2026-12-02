@@ -30,7 +30,9 @@ public class TicketFactory {
         );
         TicketCategory validCategory = requireNonNull(category, "category");
         TicketPriority validPriority = requireNonNull(priority, "priority");
-        String normalizedRequester = requireNonBlank(requesterId, "requester");
+        String normalizedRequester = InputLimits.requireMaxLength(
+                requireNonBlank(requesterId, "requester"), "Ticket requester", InputLimits.MAX_USER_ID_LENGTH
+        );
 
         Instant createdAt = clock.instant();
         Instant slaDeadline = createdAt.plus(validPriority.slaDuration());
