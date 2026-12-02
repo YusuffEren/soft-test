@@ -1,11 +1,26 @@
 # Individual Task Guide — Buğra
 
 **Role Focus:** CI/CD Pipeline, Persistence, Docker Packaging & Acceptance Testing  
-**Current Turn Status:** ✅ **Rotation 3 done — waiting for Yusuf to review the `IT-22` PR**
+**Current Turn Status:** 👉 **FINAL TURN (Rotation 4) — after Alper's `IT-24` PR**
 
 ---
 
-## 0. Rotation 3 — What You Must Do Right Now (After PR #10)
+## 0. Rotation 4 — Final Turn (Week 5–6)
+- [ ] **Step 1 — Review & Merge Alper's `IT-24` PR (`feat/IT-24-setup-trial-and-pi2`):**
+  1. Verify CI is **GREEN** (89 tests, the Docker-test guard passes).
+  2. Review:
+     * `docs/kanban-flow-metrics.md` §5: Process Improvement #2 is built on your CI guard from PR #11. Check that the before/after evidence matches your fix, and that the DoD v1.1 wording in `docs/02-kanban-board-and-week1-tasks.md` is right.
+     * `docs/srs.md` v1.2: the `CR-02` changes and the new traceability rows for PostgreSQL and the acceptance tests.
+     * `docs/ai-and-dependencies-log.md`: fill in **your own row** in §1.2 (how you used AI tools and how you checked the output), and check the dependency table against `pom.xml`, the `Dockerfile` and `docker-compose.yml`.
+  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — `NFR-01` Benchmark:** `GET /api/dashboard` p95 ≤ 200 ms with 10 concurrent requests on 1,000 synthetic tickets (`SEED_TICKET_COUNT=1000`). Record the script, the environment and the real numbers.
+- [ ] **Step 3 — Rollback & Recovery Rehearsal:** `v1.0.0` → faulty `v1.1.0` → rollback to `v1.0.0`, with DB compatibility notes and a `/api/health` smoke check.
+- [ ] **Step 4 — Tag `v1.0.0`** once PR #12, the `IT-24` PR and your benchmark/rollback work are merged and CI on `main` is green.
+- **Still open elsewhere (not your task):** `NFR-04` Independent Setup Trial (Alper), Independent Requirements Review and `CONF-03` (Alper, `R-10`).
+
+---
+
+## 0a. Rotation 3 — Completed (PR #10 merged, PR #11 delivered)
 - [x] **Step 1 — Review & Merge Alper's PR #10 (`feat/IT-21-integration-and-fault-injection`):**
   1. Verify CI is **GREEN** (72 tests).
   2. Review the JPA adapters in `edu.university.helpdesk.persistence`. Suggested focus:
