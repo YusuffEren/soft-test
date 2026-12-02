@@ -202,4 +202,17 @@ class TicketApiTest {
                 .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
         mockMvc.perform(get("/api/tickets/" + id)).andExpect(jsonPath("$.status").value("OPEN"));
     }
+
+    @Test
+    void createdAtFromPostEqualsValueReadBackFromDatabase() throws Exception {
+        String created = mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(VALID_TICKET))
+                .andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(created, "$.id");
+        String fetched = mockMvc.perform(get("/api/tickets/" + id)).andReturn().getResponse().getContentAsString();
+
+        org.assertj.core.api.Assertions.assertThat((String) JsonPath.read(fetched, "$.createdAt"))
+                .isEqualTo(JsonPath.read(created, "$.createdAt"));
+        org.assertj.core.api.Assertions.assertThat((String) JsonPath.read(fetched, "$.slaDeadline"))
+                .isEqualTo(JsonPath.read(created, "$.slaDeadline"));
+    }
 }

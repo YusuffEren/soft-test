@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.time.Clock;
+import java.time.Duration;
 
 /**
  * Wires the framework-free domain services into Spring. The persistence ports (TicketRepository,
@@ -18,9 +19,13 @@ import java.time.Clock;
 @Configuration
 public class DomainConfig {
 
+    /**
+     * UTC clock truncated to microseconds: H2 and PostgreSQL store timestamps with microsecond precision, so a
+     * value returned by POST is identical to the one a later GET reads back from the database.
+     */
     @Bean
     public Clock clock() {
-        return Clock.systemUTC();
+        return Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000));
     }
 
     @Bean
