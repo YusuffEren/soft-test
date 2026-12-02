@@ -22,7 +22,7 @@
 
 ---
 
-## 0. Rotation 2 — What You Must Do Right Now (After PR #5)
+## 0b. Rotation 2 — Completed
 - [x] Rotation 1 Complete: Reviewed & merged PR #2 (`IT-13`), delivered PR #3 (`IT-16` TDD #3).
 - [x] **Step 1 — Review & Merge Alper's PR #5 (`feat/IT-14-srs-and-integration`):**
   1. Open PR #5 on https://github.com/YusuffEren/soft-test/pulls (`IT-14` Class Diagram + SRS v1 + TDD #5 Audit Trail).

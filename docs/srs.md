@@ -25,8 +25,7 @@
 | 0.2 | 2026-12-01 | Yusuf | Elicitation notes (`IT-03`), Use Case & State diagrams (`IT-11`) |
 | 1.0 | 2026-12-01 | Alper | SRS v1 assembled (`IT-14`); Core Domain Class Diagram added; conflict `CONF-03` and open issues logged; TDD #5 (audit trail, `SR-10`) implemented |
 | 1.0.1 | 2026-12-01 | Buğra | Sequence diagrams added to §7 (`IT-17`); REST endpoints and error mapping implemented (`OI-04`, `OI-05` closed); TDD #6 dashboard (`SR-11`); `OI-01`/`OI-03` decided for the dashboard |
-| 1.0.2 | 2026-12-02 | Buğra | Risk register linked (`IT-09`, PR #7) |
-| 1.1 | 2026-12-02 | Alper | `CR-01` Priority-Based Escalation Policy reflected (`SR-09` v1.1, `SR-11` v1.1; glossary, traceability, §8, class diagram); `SR-10` persistence implemented with JPA/H2 and 4 integration tests (`IT-21`); fault injection evidence linked; `OI-06` (reopened tickets and escalation) logged. Independent Review still pending |
+| 1.1 | 2026-12-02 | Alper | Risk register link from `IT-09` (PR #7) included; `CR-01` Priority-Based Escalation Policy reflected (`SR-09` v1.1, `SR-11` v1.1; glossary, traceability, §8, class diagram); `SR-10` persistence implemented with JPA/H2 and 4 integration tests (`IT-21`); fault injection evidence linked; `OI-06` (reopened tickets and escalation) logged. Independent Review still pending |
 
 ---
 

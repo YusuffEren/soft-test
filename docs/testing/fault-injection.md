@@ -33,7 +33,7 @@
 ---
 
 ## 2. Result With the Fault (build fails)
-6 of 72 tests failed, across 4 test classes and 3 test levels:
+6 of 72 tests failed, across 4 test classes at 2 test levels:
 * **Unit:** `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketRehydrateTest`
 * **REST/MockMvc:** `TicketApiTest`
 
@@ -62,7 +62,7 @@ Expecting code to raise a throwable.
 * `thirdReopenReturns409ReopenLimitExceeded`: the API accepted a third reopen (`200`) instead of rejecting it (`409`). A client-visible rule violation was caught at the HTTP boundary.
 * `TicketReopenLimitTest` (3 failures): the boundary cases `reopenCount == 2` for the owner, for a full cycle, and for a `MANAGER` override all stopped throwing `ReopenLimitExceededException`.
 * `rejectedReopenBeyondLimitWritesNoAuditEntry`: the faulty code would also have written an audit entry for the illegal transition (`SR-10`).
-* The tests for the allowed reopenings (`0 → 1`, `1 → 2`) still passed, as expected. The fault only affects the limit boundary, and only the tests at that boundary fail.
+* The other 4 `TicketReopenLimitTest` cases still passed, as expected: the first reopen by the owner, the reopen by a `MANAGER`, the second reopen (`1 → 2`), and the non-owner rejection. The fault only affects the limit boundary, and only the tests at that boundary fail.
 
 ---
 

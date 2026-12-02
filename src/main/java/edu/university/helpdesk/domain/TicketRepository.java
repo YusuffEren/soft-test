@@ -5,7 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Persistence port for tickets. The in-memory adapter is used until the JPA/PostgreSQL adapter lands (SR-10).
+ * Persistence port for tickets (SR-10). Implemented by {@code JpaTicketRepository} at runtime and by
+ * {@link InMemoryTicketRepository} in unit tests.
  */
 public interface TicketRepository {
 
