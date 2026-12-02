@@ -11,7 +11,7 @@
 
 | Req ID | Capability | Automated Verification Evidence | Simulated Client Verdict |
 | :--- | :--- | :--- | :--- |
-| **UR-01** | Submit & classify IT tickets (`SR-01`, `SR-02` v1.1) | `TicketCreationTest` (8), `InputLengthLimitTest` (6), `TicketApiTest`, `Scenario1NormalLifecycleAcceptanceTest` | ✅ **Accepted** |
+| **UR-01** | Submit & classify IT tickets (`SR-01`, `SR-02` v1.1) | `TicketCreationTest` (8), `InputLengthLimitTest` (5) + API boundary tests, `TicketApiTest`, `Scenario1NormalLifecycleAcceptanceTest` | ✅ **Accepted** |
 | **UR-02** | Manager-only assignment to technicians (`SR-03`) | `TicketLifecycleTest` (11), `Scenario1` & `Scenario2` Acceptance Tests | ✅ **Accepted** |
 | **UR-03** | Controlled lifecycle, role checks, mandatory resolution notes & audit trail (`SR-04..06`, `SR-10`) | `TicketLifecycleTest`, `TicketAuditTrailTest` (7), `TicketPersistenceIntegrationTest` & `TicketPersistencePostgresTest` | ✅ **Accepted** |
 | **UR-04** | Fair reopening limit (`reopenCount < 2`, `SR-07`) | `TicketReopenLimitTest` (7), `Scenario3BoundariesAndConcurrencyAcceptanceTest` | ✅ **Accepted** |
@@ -25,8 +25,8 @@
 | NFR ID | Target | Current Status | Evidence / Remaining Action |
 | :--- | :--- | :--- | :--- |
 | **NFR-01** | `GET /api/dashboard` p95 ≤ 200 ms (10 concurrent requests, 1,000 synthetic tickets in Docker) | ⏳ **Scheduled (Buğra, Week 5)** | `SEED_TICKET_COUNT=1000` is ready in `docker-compose.yml`; benchmark script & results to be added before `v1.0.0`. |
-| **NFR-02** | 0% flakiness across repeated runs via injected UTC `Clock` | ✅ **Verified** | 0 flaky failures across all GitHub Actions CI runs (latest: `46925637345`, 89/89 passing, microsecond clock aligned with PostgreSQL). |
-| **NFR-03** | 100% unauthorized transitions return `403 Forbidden` with 0 state mutations | ✅ **Verified** | Verified across `TicketLifecycleTest`, `TicketApiTest`, and `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`. |
+| **NFR-02** | 0% flakiness across 10 consecutive runs via injected UTC `Clock` | 🟡 **Partially Verified** | No test failed intermittently in any CI run; the only failed runs in history are the controlled `OR-02` failure (`docs/ci-evidence.md`) and one transient infrastructure failure (Maven Central download). Explicit 10-consecutive-run record pending. |
+| **NFR-03** | 100% unauthorized transitions (across 3 roles × 6 states) return `403 Forbidden` with 0 state mutations | 🟡 **Partially Verified** | Core role/ownership paths verified across `TicketLifecycleTest`, `TicketApiTest`, `TicketPersistenceIntegrationTest`, and `Scenario2` Acceptance Test; exhaustive 3 × 6 role/state matrix test pending (`docs/srs.md` §6.3). |
 | **NFR-04** | Independent developer clones, starts via Setup Guide, creates & resolves 1 ticket in ≤ 15 min | ⏳ **Scheduled (Alper, Week 5)** | `docs/setup-guide.md` delivered in PR #11; Alper will execute and time the independent setup trial on a clean clone. |
 
 ---

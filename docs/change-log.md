@@ -43,7 +43,8 @@
   * `SlaEvaluationTest.mediumAndLowPriorityTicketsNeverAutoEscalateEvenWhenOverdue` (`MEDIUM`/`LOW` 9 days overdue → `overdue = true`, `escalated = false`).
   * `SlaEvaluationTest.resolvedAndClosedCriticalTicketsAreNeverEscalated` (stopped SLA states never escalate).
   * `ServiceDashboardTest.escalatedCountFollowsCr01PriorityEscalationPolicy` (mixed 4 overdue tickets → `overdueCount = 4`, `escalatedCount = 2`).
-* **Regression Results:** All existing 61 tests plus 5 new escalation tests (**66/66 tests**) pass under `./mvnw clean verify`, and the `OR-02` JaCoCo ≥ 80% domain coverage gate passes.
+* **Regression Results:** All existing 61 tests plus 5 new escalation tests (**66/66 tests**) pass under `./mvnw clean verify`, and the `OR-02` JaCoCo ≥ 80% domain coverage gate passes. *(Note: `CR-01` landed as a single requirement-change commit `0b499fb` combining the revised tests and implementation rather than a separate Red→Green split.)*
+* **Reopened Ticket Escalation Decision (`OI-06`):** Reopened tickets intentionally retain their original `slaDeadline` so SLA measures end-to-end resolution from initial report. Consequently, if a `CRITICAL` ticket (or a `HIGH` ticket ≥ 60 min past deadline) is reopened after its deadline, it immediately evaluates as `escalated = true`, alerting the IT Manager to a failed fix on an already-late request.
 
 ---
 
@@ -60,5 +61,5 @@
   * `ApiExceptionHandler` maps any residual `DataIntegrityViolationException` to HTTP `400 VALIDATION_ERROR` with a generic safe message and zero SQL details.
 
 ### 3. Verification & Regression Results
-* **TDD Trail (PR #11):** `ee89cdd` (RED: 6 failing boundary tests in `InputLengthLimitTest`) → `250a5bc` (GREEN: `InputLimits` + `ApiExceptionHandler` fix).
+* **TDD Trail (PR #11):** `ee89cdd` (RED: 6 failing tests across `InputLengthLimitTest` [5 domain tests, 1 boundary pass + 4 fail] and `TicketApiTest` [2 HTTP boundary tests]) → `250a5bc` (GREEN: `InputLimits` + `ApiExceptionHandler` fix).
 * **Regression Results:** All **89/89 tests** (unit, JPA/H2 integration, PostgreSQL 16 integration, and 3 HTTP acceptance tests) pass in GitHub Actions CI run `46925637345` with **98.8% domain line coverage**.

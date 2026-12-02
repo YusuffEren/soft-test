@@ -14,9 +14,9 @@
 | `IT-01` | Proposal & initial docs | Yusuf | Team | 2026-11-30 10:25 | 2026-11-30 10:32 | ~0.1 h | `933382d` |
 | `IT-04/07` | Java 21 Spring Boot skeleton & GitHub Actions CI | Yusuf / Alper / Buğra | Team | 2026-11-30 10:32 | 2026-11-30 10:36 | ~0.1 h | `b63bd33` (CI green) |
 | `IT-05/06/08` | Requirements baseline, Form Specs, Decision Table, Scenarios | Yusuf / Alper / Buğra | Team | 2026-11-30 10:39 | 2026-11-30 10:41 | ~0.1 h | `25d3fcf` |
-| `IT-10` | TDD #1: Ticket creation & validation (`SR-01..02`) | Yusuf | Alper (post-merge) | 2026-11-30 10:41 | 2026-11-30 10:47 | ~0.1 h | PR #1 (`9f63668`), 7/7 tests, 98.6% cov |
-| `IT-13` | TDD #2: State machine & role permissions (`SR-03..06`) | Alper | Buğra | 2026-11-30 21:04 | 2026-12-01 00:23 | ~3.3 h | PR #2 (`6799594`), 18/18 tests |
-| `IT-16` | TDD #3: Reopening limit (`SR-07`) | Buğra | Yusuf | 2026-12-01 15:13 | 2026-12-01 18:27 | ~3.2 h | PR #3 (`74a53cb`), 25/25 tests, 96.8% cov |
+| `IT-10` | TDD #1: Ticket creation & validation (`SR-01..02`) | Yusuf | Alper (post-merge) | 2026-11-30 07:41 UTC | 2026-11-30 07:47 UTC | ~0.1 h | PR #1 (`9f63668`), 7/7 tests, 98.6% cov |
+| `IT-13` | TDD #2: State machine & role permissions (`SR-03..06`) | Alper | Buğra | 2026-11-30 21:23 UTC (PR opened) | 2026-12-01 15:12 UTC | ~17.8 h (`In Review` wait) | PR #2 (`6799594`), 18/18 tests |
+| `IT-16` | TDD #3: Reopening limit (`SR-07`) | Buğra | Yusuf | 2026-12-01 15:13 UTC (PR opened) | 2026-12-01 15:27 UTC | ~0.2 h | PR #3 (`74a53cb`), 25/25 tests, 96.8% cov |
 
 ---
 
@@ -40,10 +40,10 @@
 
 ## 4. Process Improvement #1 — Before-and-After Evidence (Rotation 1 vs. Rotation 2)
 
-| Metric | Before (Rotation 1: PR #1–#2) | After (Rotation 2: PR #3–#6 & #8) | Evidence / Notes |
+| Metric | Before (Rotation 1: PR #1–#3) | After (Rotation 2+: PR #4–#11) | Evidence / Notes |
 | :--- | :--- | :--- | :--- |
-| **Pre-Merge Peer Review Compliance** | **50%** (PR #1 merged before review; post-merge review added later) | **100%** (all PRs reviewed & approved before merge) | GitHub PR #3, #4, #5, #6, #8 review trails |
-| **Max `In Review` Wait Time** | **~18 hours** (PR #2 waiting overnight) | **< 30 minutes** on PRs #3–#5; timely cross-review on PR #6 & #8 | PR timestamps & `docs/risk-register.md` (`R-04`) |
+| **Pre-Merge Peer Review Compliance** | **66.7%** (2 of 3 PRs reviewed pre-merge; PR #1 merged before review and reviewed post-merge) | **100%** (all PRs #4–#11 reviewed & approved before merge) | GitHub PR #1–#11 review trails |
+| **Max `In Review` Wait Time** | **~17.8 hours** (PR #2 opened 2026-11-30 21:23 UTC, merged 2026-12-01 15:12 UTC) | **< 30 minutes** on PRs #3–#5; all subsequent PRs reviewed well within 24 h | GitHub PR timestamps & `docs/risk-register.md` (`R-04`) |
 | **Automated Coverage Enforcement** | Manual JaCoCo inspection only (CI could pass at 0% coverage) | **Automated `OR-02` ≥ 80% CI Gate** (`jacoco:check`) | PR #8 (`16d11f6`, `docs/ci-evidence.md`) |
 | **WIP Limit Breaches** | 0 | 0 | `In Progress` ≤ 3, `In Review` ≤ 2 maintained |
 
