@@ -27,6 +27,14 @@ jobs:
       - name: Build, Run JUnit 5 Tests, and Generate JaCoCo Report
         run: ./mvnw --batch-mode clean verify
 
+      # IT-22: PostgreSQL and acceptance tests skip themselves when Docker is unreachable. On CI that must never
+      # happen silently (Testcontainers 1.20.x skipped them against Docker Engine 29), so fail the build instead.
+      - name: Verify Docker-backed tests ran (no silent skips)
+        run: |
+          skipped=$(grep -l 'skipped="[1-9]' target/surefire-reports/TEST-*Postgres*.xml target/surefire-reports/TEST-*AcceptanceTest.xml || true)
+          if [ -n "$skipped" ]; then echo "Docker-backed tests were skipped:"; echo "$skipped"; exit 1; fi
+          ls target/surefire-reports/TEST-*Postgres*.xml target/surefire-reports/TEST-*AcceptanceTest.xml
+
       - name: Upload JUnit Test Reports
         if: always()
         uses: actions/upload-artifact@v4

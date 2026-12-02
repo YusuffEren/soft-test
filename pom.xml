@@ -21,6 +21,8 @@
         <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
         <jacoco.version>0.8.13</jacoco.version>
+        <!-- 1.21.4+ speaks the Docker Engine 29 API (1.20.x fails with HTTP 400 and silently skips the tests) -->
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <dependencies>
@@ -47,9 +49,26 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- PostgreSQL driver for the Docker Compose test deployment (IT-22) -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- PostgreSQL integration and acceptance tests (IT-22); skipped automatically when Docker is unavailable -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>postgresql</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

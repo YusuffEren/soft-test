@@ -179,4 +179,40 @@ class TicketApiTest {
                 .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
         mockMvc.perform(get("/api/tickets/" + id)).andExpect(jsonPath("$.status").value("OPEN"));
     }
+
+    @Test
+    void tooLongResolutionNoteReturns400NotServerErrorAndKeepsInProgress() throws Exception {
+        // PR #10 review finding: a 1001-character note used to fail at commit (VARCHAR(1000)) with a 500.
+        String id = createTicket();
+        changeStatus(id, "ASSIGNED", "mgr1", "MANAGER", "\"assigneeId\":\"tech1\"");
+        changeStatus(id, "IN_PROGRESS", "tech1", "TECHNICIAN", null);
+
+        changeStatus(id, "RESOLVED", "tech1", "TECHNICIAN", "\"note\":\"" + "x".repeat(1001) + "\"")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+        mockMvc.perform(get("/api/tickets/" + id)).andExpect(jsonPath("$.status").value("IN_PROGRESS"));
+    }
+
+    @Test
+    void tooLongActorIdReturns400() throws Exception {
+        String id = createTicket();
+
+        changeStatus(id, "ASSIGNED", "m".repeat(256), "MANAGER", "\"assigneeId\":\"tech1\"")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+        mockMvc.perform(get("/api/tickets/" + id)).andExpect(jsonPath("$.status").value("OPEN"));
+    }
+
+    @Test
+    void createdAtFromPostEqualsValueReadBackFromDatabase() throws Exception {
+        String created = mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(VALID_TICKET))
+                .andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(created, "$.id");
+        String fetched = mockMvc.perform(get("/api/tickets/" + id)).andReturn().getResponse().getContentAsString();
+
+        org.assertj.core.api.Assertions.assertThat((String) JsonPath.read(fetched, "$.createdAt"))
+                .isEqualTo(JsonPath.read(created, "$.createdAt"));
+        org.assertj.core.api.Assertions.assertThat((String) JsonPath.read(fetched, "$.slaDeadline"))
+                .isEqualTo(JsonPath.read(created, "$.slaDeadline"));
+    }
 }

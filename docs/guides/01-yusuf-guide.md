@@ -1,11 +1,23 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 3 — Active)**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 4 — Active)**
 
 ---
 
-## 0. Rotation 3 — What You Must Do Right Now (After PR #6)
+## 0. Rotation 4 — What You Must Do Right Now (After Buğra's `IT-22` PR)
+- [ ] **Step 1 — Review & Merge Buğra's `IT-22` PR (`feat/IT-22-docker-test-deployment`):**
+  1. Verify CI is **GREEN**, including the new step *"Verify Docker-backed tests ran"* (PostgreSQL + acceptance tests must not be skipped).
+  2. Suggested review focus:
+     * the 3 acceptance tests against Scenarios 1–3 in `docs/05-scenarios-and-acceptance-criteria.md`;
+     * `docker-compose.yml` (local trust authentication, no published database port) and the seed data;
+     * try `docs/setup-guide.md` §3–§4 yourself if you have Docker; any undocumented step is an `NFR-04` finding.
+  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Week 5–6 work** per `docs/06-week3-progress-report.md` §5 (Change #2, defect log, evidence index, release `v1.0.0`), then open the next PR with **Alper** as reviewer.
+
+---
+
+## 0b. Rotation 3 — Completed (After PR #6)
 - [ ] **Step 1 — Review & Merge Buğra's PR #6 (`feat/IT-17-rest-and-sequence`):**
   1. Verify CI is **GREEN** (61/61 tests). Check the TDD #6 commits: RED (`e774835`), GREEN (`aee24a8`), REFACTOR (`fa58cc8`), and `docs/tdd/tdd-06-dashboard.md`.
   2. Suggested review focus:

@@ -8,9 +8,9 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * **Tech Stack:** Java 21, Spring Boot 3, Maven, JUnit 5, JaCoCo, PostgreSQL/H2, GitHub Actions, Docker
 
 ## Individual Task Guides (Turn-by-Turn)
-* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 3 done (Merged PR #6 & #8; opened PR #9 with CR-01 Escalation Policy, Week 3 Progress Report & Process Improvement #1)
+* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 4)** (Review & merge Buğra's `IT-22` PR → Week 5–6 work)
 * [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 3 delivered (Merged PR #7 & #9; opened PR #10 with JPA persistence + integration tests, fault injection and SRS v1.1). Independent Review still pending
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 3)** (Review PR #10 → Docker Compose + PostgreSQL, Setup Guide, 3 Acceptance Tests)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ✅ Rotation 3 done (Merged PR #10; opened the `IT-22` PR: Docker Compose + PostgreSQL, Setup Guide, 3 Acceptance Tests)
 
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)
@@ -27,9 +27,17 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Kanban Flow Metrics & Process Improvement #1 (`IT-12`)](docs/kanban-flow-metrics.md)
 * [Software Requirements Specification v1.1 (`IT-14`, `IT-21`)](docs/srs.md)
 * [Fault Injection Experiment (`IT-21`)](docs/testing/fault-injection.md)
+* [Setup Guide: Docker Compose test deployment (`IT-22`)](docs/setup-guide.md)
 * [UML Core Domain Class Diagram (`IT-14`)](docs/uml/class-diagram.md)
 * [UML Sequence Diagrams (`IT-17`)](docs/uml/sequence-diagrams.md)
 * TDD Evidence: [#1 Validation](docs/tdd/tdd-01-ticket-validation.md) · [#2 State Machine](docs/tdd/tdd-02-state-machine.md) · [#3 Reopen Limit](docs/tdd/tdd-03-reopen-limit.md) · [#4 SLA Deadline](docs/tdd/tdd-04-sla-deadline.md) · [#5 Audit Trail](docs/tdd/tdd-05-audit-trail.md) · [#6 Service Dashboard](docs/tdd/tdd-06-dashboard.md)
+
+## Quick Start (Run with Docker)
+```bash
+docker compose up --build -d                 # app + PostgreSQL 16 + 30 synthetic tickets
+curl -s http://localhost:8080/api/health     # {"service":"soft-test","status":"UP"}
+```
+Full steps, Windows PowerShell commands and troubleshooting: [docs/setup-guide.md](docs/setup-guide.md).
 
 ## Quick Start (Build & Test)
 ```bash
