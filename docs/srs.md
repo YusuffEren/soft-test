@@ -26,6 +26,7 @@
 | 1.0 | 2026-12-01 | Alper | SRS v1 assembled (`IT-14`); Core Domain Class Diagram added; conflict `CONF-03` and open issues logged; TDD #5 (audit trail, `SR-10`) implemented |
 | 1.0.1 | 2026-12-01 | Buğra | Sequence diagrams added to §7 (`IT-17`); REST endpoints and error mapping implemented (`OI-04`, `OI-05` closed); TDD #6 dashboard (`SR-11`); `OI-01`/`OI-03` decided for the dashboard |
 | 1.1 | 2026-12-02 | Alper | Risk register link from `IT-09` (PR #7) included; `CR-01` Priority-Based Escalation Policy reflected (`SR-09` v1.1, `SR-11` v1.1; glossary, traceability, §8, class diagram); `SR-10` persistence implemented with JPA/H2 and 4 integration tests (`IT-21`); fault injection evidence linked; `OI-06` (reopened tickets and escalation) logged. Independent Review still pending |
+| 1.2 | 2026-12-02 | Alper | `CR-02` Domain Input Length Bounds reflected (`SR-02`, `SR-06`, `SR-12` v1.1; §6.1, traceability, §8); `SR-10`/`SR-11` verified on PostgreSQL 16 and 3 acceptance tests linked (`IT-22`); `OI-07` (`CR-` ID collision with the proposal) logged. Independent Review and `CONF-03` still pending |
 
 ---
 
@@ -85,8 +86,8 @@ Supporting material:
 * **Style:** layered Spring Boot 3 application (Java 21). The layers are REST API (`api`) → domain services (`domain`) → persistence adapters (`persistence`).
 * **Domain core (framework-free):** `TicketFactory`, `TicketLifecycleService`, `SlaEvaluationService`, `ServiceDashboardService`, and the `TicketRepository` / `AuditTrail` ports. See the [Core Domain Class Diagram](uml/class-diagram.md).
 * **REST API (`IT-17`):** `POST /api/tickets`, `GET /api/tickets/{id}`, `PATCH /api/tickets/{id}/status`, `GET /api/dashboard`. A status change runs in one transaction (load → guards → transition → audit → save).
-* **Persistence (`IT-21`):** JPA adapters `JpaTicketRepository` and `JpaAuditTrail`. The default database is embedded H2; PostgreSQL is configured through `spring.datasource.url` (Docker Compose, Buğra, Week 4). `TicketEntity` carries a `@Version` column, so a concurrent update on the same ticket returns `409 CONCURRENT_UPDATE` instead of overwriting (`R-07`). The in-memory adapters remain for fast unit tests.
-* **Planned components:** Docker Compose packaging with PostgreSQL and seed data.
+* **Persistence (`IT-21`):** JPA adapters `JpaTicketRepository` and `JpaAuditTrail`. The default database is embedded H2; PostgreSQL 16 is configured through `spring.datasource.url` (Docker Compose, `IT-22`). `TicketEntity` carries a `@Version` column, so a concurrent update on the same ticket returns `409 CONCURRENT_UPDATE` instead of overwriting (`R-07`). The in-memory adapters remain for fast unit tests.
+* **Packaging (`IT-22`):** `Dockerfile` and `docker-compose.yml` start the app with PostgreSQL 16 and 30 synthetic seed tickets; see the [Setup Guide](setup-guide.md).
 * **Operational:** `GET /api/health` (`SR-12`); GitHub Actions CI runs `mvn clean verify` with JaCoCo on every push and PR.
 
 ---
@@ -99,6 +100,11 @@ Supporting material:
 **Changed in v1.1 by [`CR-01`](change-log.md#detailed-change-record--cr-01-priority-based-escalation-policy):** the change log is the authoritative text for these two requirements until the baseline table is updated.
 * **`SR-09` v1.1:** besides `overdue`, the system computes `escalated`. `CRITICAL` escalates as soon as `now > slaDeadline`; `HIGH` once `now ≥ slaDeadline + 60 min`; `MEDIUM`/`LOW` never; `RESOLVED`/`CLOSED` never.
 * **`SR-11` v1.1:** the dashboard also returns `escalatedCount`, and ticket responses include `escalated`.
+
+**Changed in v1.2 by `CR-02`** (Domain Input Length Bounds, see the [Change Log](change-log.md) and `DEF-01`). Found in the PR #10 review: over-long input passed the domain checks and failed at database commit with HTTP `500`.
+* **`SR-02` v1.1:** ticket creation is also rejected with `400` when `requesterId` is longer than 255 characters after trimming (`InputLimits.MAX_USER_ID_LENGTH`).
+* **`SR-06` v1.1:** the resolution note must be 10–1,000 characters after trimming; any optional transition note is also limited to 1,000 characters (`InputLimits.MAX_NOTE_LENGTH`). `assigneeId` and `actorId` are limited to 255 characters. A rejected request changes no state.
+* **`SR-12` v1.1:** a database constraint violation that still reaches the API is returned as `400 VALIDATION_ERROR` with a generic message and no SQL details (`ApiExceptionHandler`).
 
 Precise operation contracts and the authorization matrix are in:
 * **[Form-Based Spec #1 — Transition Ticket Status](04-specifications-and-decision-table.md#1-form-based-specification-1--transition-ticket-status)** (`SR-03..SR-07`, `SR-10`)
@@ -113,17 +119,18 @@ Precise operation contracts and the authorization matrix are in:
 | Req. | Design element | Verification (current) | Status |
 | :--- | :--- | :--- | :--- |
 | `SR-01` | `TicketFactory.create` | `TicketCreationTest` (TDD #1) | ✅ Implemented (domain) |
-| `SR-02` | `TicketFactory` validation → `TicketValidationException` | `TicketCreationTest` (TDD #1), `TicketApiTest` | ✅ Domain + HTTP `400` (`IT-17`) |
+| `SR-02` v1.1 | `TicketFactory` validation → `TicketValidationException`; `InputLimits` (`CR-02`) | `TicketCreationTest` (TDD #1), `InputLengthLimitTest`, `TicketApiTest` | ✅ Domain + HTTP `400` (`IT-17`, `IT-22`) |
 | `SR-03` | `TicketLifecycleService.assign` | `TicketLifecycleTest` (TDD #2) | ✅ |
 | `SR-04` | `ALLOWED_TRANSITIONS` + `InvalidStateTransitionException` | `TicketLifecycleTest` (TDD #2), `TicketApiTest` | ✅ Domain + HTTP `409` (`IT-17`) |
 | `SR-05` | `ensureAuthorized` + `UnauthorizedTransitionException` | `TicketLifecycleTest` (TDD #2), `TicketApiTest` | ✅ Domain + HTTP `403` (`IT-17`) |
-| `SR-06` | `requireValidResolutionNote` | `TicketLifecycleTest` (TDD #2) | ✅ |
+| `SR-06` v1.1 | `requireValidResolutionNote`, `InputLimits` (`CR-02`) | `TicketLifecycleTest` (TDD #2), `InputLengthLimitTest`, `TicketApiTest.tooLongResolutionNoteReturns400NotServerErrorAndKeepsInProgress` | ✅ |
 | `SR-07` | `MAX_REOPEN_COUNT`, `ReopenLimitExceededException` | `TicketReopenLimitTest` (TDD #3) | ✅ |
 | `SR-08` | `TicketPriority.slaDuration`, `TicketFactory` | `TicketCreationTest`, `SlaEvaluationTest` (TDD #4) | ✅ (see `OI-02`) |
 | `SR-09` v1.1 | `SlaEvaluationService.evaluate`, `TicketStatus.isSlaStopped`, `TicketPriority.isEscalated` (`CR-01`) | `SlaEvaluationTest` (TDD #4 + `CR-01` regression tests) | ✅ |
-| `SR-10` | `AuditTrail`, `AuditEntry`, `TicketLifecycleService.recordTransition`; `JpaTicketRepository`, `JpaAuditTrail`, `TicketEntity`, `AuditEntryEntity` | `TicketAuditTrailTest` (TDD #5), `TicketPersistenceIntegrationTest`, `TicketRestartPersistenceTest` (`IT-21`) | ✅ Recording + persistence on H2 (state survives a restart on a file database); PostgreSQL run pending (Docker Compose) |
-| `SR-11` v1.1 | `ServiceDashboardService.summarize`, `DashboardSummary` (`escalatedCount`), `GET /api/dashboard` | `ServiceDashboardTest`, `DashboardApiTest` (TDD #6 + `CR-01`) | ✅ JPA/H2; PostgreSQL pending |
-| `SR-12` | `HealthController` | `HelpDeskApplicationTests` (context load); smoke test planned | 🟡 Partial |
+| `SR-10` | `AuditTrail`, `AuditEntry`, `TicketLifecycleService.recordTransition`; `JpaTicketRepository`, `JpaAuditTrail`, `TicketEntity`, `AuditEntryEntity` | `TicketAuditTrailTest` (TDD #5), `TicketPersistenceIntegrationTest`, `TicketRestartPersistenceTest` (`IT-21`), `TicketPersistencePostgresTest` (`IT-22`) | ✅ Recording + persistence on H2 and PostgreSQL 16 (state survives a restart on a file database) |
+| `SR-11` v1.1 | `ServiceDashboardService.summarize`, `DashboardSummary` (`escalatedCount`), `GET /api/dashboard` | `ServiceDashboardTest`, `DashboardApiTest` (TDD #6 + `CR-01`), `Scenario3BoundariesAndConcurrencyAcceptanceTest` (PostgreSQL) | ✅ |
+| `SR-12` v1.1 | `HealthController`; `ApiExceptionHandler` (`CR-02`) | `HelpDeskApplicationTests` (`GET /api/health`), setup guide smoke check | ✅ Health endpoint. The `DataIntegrityViolationException` → `400` mapping is a safety net with no direct test, because `InputLimits` rejects the known cases first |
+| UR-01..UR-06 (acceptance) | Scenarios 1–3 over real HTTP + PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
 | `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
 | `NFR-03` | `ensureAuthorized`, guards before mutation, transactional status change | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketPersistenceIntegrationTest.rejectedTransitionsLeaveTheDatabaseUnchanged` (row version and audit rows unchanged after `403`/`400`/`409`) | 🟡 Full 3 × 6 role/state suite pending |
 | `NFR-01`, `NFR-04` | — | Benchmark (Week 3/5), Independent Setup Trial (Week 5) | ⏳ Planned |
@@ -143,8 +150,8 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 
 ## 8. System Evolution
 * **✅ Change Challenge #1, `CR-01` Priority-Based Escalation Policy (Week 3, implemented).** See the [Change Log](change-log.md). This SRS and the class diagram are at v1.1. The baseline table, Form-Based Spec #2 and the state diagram note still have to be updated to v1.1 (raised in the PR #9 review).
-* **✅ Persistence (Week 4, `IT-21`).** JPA adapters for `Ticket` and `AuditTrail` complete `SR-10` on H2. The PostgreSQL configuration comes with Docker Compose (Buğra).
-* **Change #2 (Week 5–6, planned):** to be logged in the [Change Log](change-log.md) (Yusuf).
+* **✅ Persistence (Week 4, `IT-21`, `IT-22`).** JPA adapters for `Ticket` and `AuditTrail` complete `SR-10` on H2 and on PostgreSQL 16 (Docker Compose).
+* **✅ Change #2, `CR-02` Domain Input Length Bounds (Week 4–5, implemented in PR #11).** It came from a real review finding (`DEF-01`). This SRS is at v1.2 for `SR-02`, `SR-06` and `SR-12`; the baseline table still shows v1.0 for these.
 * **Deferred (out of MVP scope per the Proposal):** SSO/LDAP integration and email/SMS notifications.
 * **Proposal, not yet agreed:** whether the SLA clock should restart or pause when a ticket is `REOPENED`. Currently the original `slaDeadline` still applies.
 
@@ -167,6 +174,7 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 | `OI-02` | `SR-08` deadlines are asserted only for `MEDIUM` and `CRITICAL`; add `HIGH` and `LOW` (a parameterised test). | PR #4 review | Yusuf |
 | `OI-03` | Resolved-late tickets return `overdue = false` (SLA stopped). `UR-05`/`UR-06` may need a "breached" indicator on the dashboard. **Decision (Buğra, `IT-17`):** `SR-11` v1.0 reports *currently* overdue tickets only, as written. A late-resolution ("breached") count is a new requirement candidate for v1.1, to confirm with the simulated client. | PR #4 review | Team |
 | `OI-06` | *(v1.1)* A reopened ticket keeps its original `slaDeadline`. Under `CR-01`, a `CRITICAL` (or `HIGH` > 60 min) ticket reopened after its deadline is therefore **escalated immediately** on reopening. Decide with the simulated client whether this is intended, or whether the SLA should restart or pause on `REOPENED` (see §8). | PR #9 review | Team |
+| `OI-07` | *(v1.2)* The ID prefix `CR-` means two different things: in the [Proposal](01-proposal.md) §6, `CR-01..CR-03` are *candidate requirements*, while in the [Change Log](change-log.md) `CR-01`/`CR-02` are *change requests*. A reader can confuse proposal `CR-02` (reject invalid transitions) with change `CR-02` (input length bounds). Suggest renaming the proposal items (e.g. `CAND-01..03`) or adding a note to the proposal. | SRS v1.2 update | Team |
 | `OI-05` | ✅ **Closed (`IT-17`).** `AuditEntry` accepts a null `actorId`, and the domain services do not reject a blank `actorId` either. Form-Based Spec #1 marks `actorId` as required. Now enforced at the REST boundary: `PATCH /api/tickets/{id}/status` returns `400 VALIDATION_ERROR` for a missing or blank `actorId` (`TicketApiTest.blankActorIdReturns400`). | TDD #5 self-review | Buğra |
 | `OI-04` | ✅ **Closed (`IT-17`).** `ApiExceptionHandler` maps domain exceptions to `400 VALIDATION_ERROR` / `400 RESOLUTION_NOTE_REQUIRED` / `403 UNAUTHORIZED_TRANSITION` / `404 TICKET_NOT_FOUND` / `409 INVALID_STATE_TRANSITION` / `409 REOPEN_LIMIT_EXCEEDED`. When several guards fail, the state-machine check (`409`) is reported before the role check (`403`). | SRS assembly | Buğra |
 
@@ -182,7 +190,7 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 | :--- | :--- |
 | **Reviewer(s)** | *Pending — to be arranged (instructor or peer team)* |
 | **Date** | *Pending* |
-| **Artifacts reviewed** | This SRS v1.1, Requirements Baseline v1.0 + `CR-01` change log, Form-Based Specs & Decision Table, Scenarios & AC, UML diagrams |
+| **Artifacts reviewed** | This SRS v1.2, Requirements Baseline v1.0 + `CR-01`/`CR-02` change log, Form-Based Specs & Decision Table, Scenarios & AC, UML diagrams |
 | **Checklist** | Completeness · Consistency (e.g. `CONF-03`) · Verifiability of each `SR`/`NFR` · Traceability UR → SR → test · Ambiguous terms |
 | **Findings** | *None recorded yet. Do not fill in until the review has actually taken place.* |
 | **Revisions made** | *—* |
@@ -190,4 +198,4 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 ---
 
 ## 11. Index
-Assignment `SR-03` · Audit trail `SR-10`, §6.3, `CONF-03` · Dashboard `SR-11`, `UR-06` · Decision Table §6.1 · Escalation policy (`CR-01`) §3, §6.1, §8, `OI-06` · Fault injection §6.3 · Optimistic locking §5 · Persistence §5, `SR-10` · Health endpoint `SR-12` · Overdue `SR-09`, `CONF-02` · Reopen limit `SR-07`, `CONF-01` · Resolution note `SR-06` · Roles §3 · SLA deadline `SR-08` · State machine `SR-04`, §7
+Assignment `SR-03` · Audit trail `SR-10`, §6.3, `CONF-03` · Dashboard `SR-11`, `UR-06` · Decision Table §6.1 · Escalation policy (`CR-01`) §3, §6.1, §8, `OI-06` · Fault injection §6.3 · Input length bounds (`CR-02`) §6.1, §8, `OI-07` · Optimistic locking §5 · Persistence §5, `SR-10` · Health endpoint `SR-12` · Overdue `SR-09`, `CONF-02` · Reopen limit `SR-07`, `CONF-01` · Resolution note `SR-06` · Roles §3 · SLA deadline `SR-08` · State machine `SR-04`, §7
