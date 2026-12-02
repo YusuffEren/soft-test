@@ -8,9 +8,9 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * **Tech Stack:** Java 21, Spring Boot 3, Maven, JUnit 5, JaCoCo, PostgreSQL/H2, GitHub Actions, Docker
 
 ## Individual Task Guides (Turn-by-Turn)
-* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 2 done (Reviewed/merged PR #3; opened PR #4 for `IT-03`, `IT-11`, `IT-12`, `IT-19` TDD #4)
+* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — 👉 **ACTIVE TURN NOW** (Rotation 3: Review & merge PR #6 `IT-17`)
 * [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 2 done (Reviewed/merged PR #4; opened PR #5 for `IT-14` Class Diagram + SRS v1 + TDD #5 Audit Trail)
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW** (Review & merge PR #5 → `IT-17` Sequence Diagrams + REST API + TDD #6 Dashboard)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ✅ Rotation 2 done (Reviewed/merged PR #5; opened PR #6 for `IT-17` Sequence Diagrams + REST API + TDD #6 Dashboard)
 
 ## Project Documentation
 * [Project Proposal](docs/01-proposal.md)

@@ -24,6 +24,7 @@
 | 0.1 | 2026-11-30 | Alper, Yusuf, Buğra | Requirements Baseline v1.0 (`IT-05`), Form-Based Specs & Decision Table (`IT-06`), Scenarios & AC (`IT-08`) |
 | 0.2 | 2026-12-01 | Yusuf | Elicitation notes (`IT-03`), Use Case & State diagrams (`IT-11`) |
 | 1.0 | 2026-12-01 | Alper | SRS v1 assembled (`IT-14`); Core Domain Class Diagram added; conflict `CONF-03` and open issues logged; TDD #5 (audit trail, `SR-10`) implemented |
+| 1.0.1 | 2026-12-01 | Buğra | Sequence diagrams added to §7 (`IT-17`); REST endpoints and error mapping implemented (`OI-04`, `OI-05` closed); TDD #6 dashboard (`SR-11`); `OI-01`/`OI-03` decided for the dashboard |
 
 ---
 
@@ -102,22 +103,22 @@ Supporting material:
 | Req. | Design element | Verification (current) | Status |
 | :--- | :--- | :--- | :--- |
 | `SR-01` | `TicketFactory.create` | `TicketCreationTest` (TDD #1) | ✅ Implemented (domain) |
-| `SR-02` | `TicketFactory` validation → `TicketValidationException` | `TicketCreationTest` (TDD #1) | ✅ Domain; HTTP `400` mapping pending (`IT-17`) |
+| `SR-02` | `TicketFactory` validation → `TicketValidationException` | `TicketCreationTest` (TDD #1), `TicketApiTest` | ✅ Domain + HTTP `400` (`IT-17`) |
 | `SR-03` | `TicketLifecycleService.assign` | `TicketLifecycleTest` (TDD #2) | ✅ |
-| `SR-04` | `ALLOWED_TRANSITIONS` + `InvalidStateTransitionException` | `TicketLifecycleTest` (TDD #2) | ✅ Domain; HTTP `409` pending |
-| `SR-05` | `ensureAuthorized` + `UnauthorizedTransitionException` | `TicketLifecycleTest` (TDD #2) | ✅ Domain; HTTP `403` pending |
+| `SR-04` | `ALLOWED_TRANSITIONS` + `InvalidStateTransitionException` | `TicketLifecycleTest` (TDD #2), `TicketApiTest` | ✅ Domain + HTTP `409` (`IT-17`) |
+| `SR-05` | `ensureAuthorized` + `UnauthorizedTransitionException` | `TicketLifecycleTest` (TDD #2), `TicketApiTest` | ✅ Domain + HTTP `403` (`IT-17`) |
 | `SR-06` | `requireValidResolutionNote` | `TicketLifecycleTest` (TDD #2) | ✅ |
 | `SR-07` | `MAX_REOPEN_COUNT`, `ReopenLimitExceededException` | `TicketReopenLimitTest` (TDD #3) | ✅ |
 | `SR-08` | `TicketPriority.slaDuration`, `TicketFactory` | `TicketCreationTest`, `SlaEvaluationTest` (TDD #4) | ✅ (see `OI-02`) |
 | `SR-09` | `SlaEvaluationService.evaluate`, `TicketStatus.isSlaStopped` | `SlaEvaluationTest` (TDD #4) | ✅ |
 | `SR-10` | `AuditTrail`, `AuditEntry`, `TicketLifecycleService.recordTransition` | `TicketAuditTrailTest` (TDD #5) | 🟡 Recording done; persistence & integration test pending |
-| `SR-11` | Dashboard service (planned) | TDD #6 (Buğra) | ⏳ Planned |
+| `SR-11` | `ServiceDashboardService.summarize`, `DashboardSummary`, `GET /api/dashboard` | `ServiceDashboardTest`, `DashboardApiTest` (TDD #6) | ✅ In-memory; PostgreSQL pending |
 | `SR-12` | `HealthController` | `HelpDeskApplicationTests` (context load); smoke test planned | 🟡 Partial |
 | `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
 | `NFR-03` | `ensureAuthorized`, guards before mutation | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest` (no entry on rejection) | 🟡 Full 3 × 6 role/state suite pending |
 | `NFR-01`, `NFR-04` | — | Benchmark (Week 3/5), Independent Setup Trial (Week 5) | ⏳ Planned |
 
-TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-state-machine.md) · [TDD #3](tdd/tdd-03-reopen-limit.md) · [TDD #4](tdd/tdd-04-sla-deadline.md) · [TDD #5](tdd/tdd-05-audit-trail.md)
+TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-state-machine.md) · [TDD #3](tdd/tdd-03-reopen-limit.md) · [TDD #4](tdd/tdd-04-sla-deadline.md) · [TDD #5](tdd/tdd-05-audit-trail.md) · [TDD #6](tdd/tdd-06-dashboard.md)
 
 ---
 
@@ -125,7 +126,7 @@ TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-s
 * **Context / Use Case model:** [Use Case Diagram](uml/use-case-and-state-diagrams.md#1-use-case-diagram-system-boundary--actors) (`IT-11`)
 * **Behavioural model:** [Ticket Lifecycle State Diagram](uml/use-case-and-state-diagrams.md#2-state-diagram--ticket-lifecycle-ticketstatus) (`IT-11`)
 * **Structural model:** [Core Domain Class Diagram](uml/class-diagram.md) (`IT-14`)
-* **Interaction models:** 2 Sequence Diagrams, normal flow and failure path (`IT-17`, Buğra), *planned*
+* **Interaction models:** [Sequence Diagram 1: normal flow](uml/sequence-diagrams.md#1-normal-flow-assign-start-resolve-close-scenario-1) and [Sequence Diagram 2: unauthorized reopen and reopen-limit failure paths](uml/sequence-diagrams.md#2-failure-paths-unauthorized-reopen-and-reopen-limit-scenario-3) (`IT-17`)
 
 ---
 
@@ -150,11 +151,11 @@ TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-s
 
 | ID | Issue | Raised in | Owner |
 | :--- | :--- | :--- | :--- |
-| `OI-01` | `remainingOrOverdueMinutes` truncates toward zero, so a ticket that is 1–59 s overdue reports `0`, the same value as the exact-deadline and stopped cases. Decide the rounding rule before the dashboard (`SR-11`). | PR #4 review | Yusuf / Buğra |
+| `OI-01` | `remainingOrOverdueMinutes` truncates toward zero, so a ticket that is 1–59 s overdue reports `0`, the same value as the exact-deadline and stopped cases. **Decision (Buğra, `IT-17`):** the dashboard (`SR-11`) counts tickets by the boolean `overdue` flag only and does not show minutes, so the rounding rule does not affect it. The minutes value is still open for the ticket detail view. | PR #4 review | Yusuf |
 | `OI-02` | `SR-08` deadlines are asserted only for `MEDIUM` and `CRITICAL`; add `HIGH` and `LOW` (a parameterised test). | PR #4 review | Yusuf |
-| `OI-03` | Resolved-late tickets return `overdue = false` (SLA stopped). `UR-05`/`UR-06` may need a "breached" indicator on the dashboard. | PR #4 review | Team |
-| `OI-05` | `AuditEntry` accepts a null `actorId`, and the domain services do not reject a blank `actorId` either. Form-Based Spec #1 marks `actorId` as required. Enforce this at the REST boundary (authenticated user context) or add a domain guard. | TDD #5 self-review | Alper / Buğra |
-| `OI-04` | Exception → HTTP status mapping (`400`/`403`/`409`/`404`) and error codes are specified but not implemented yet. | SRS assembly | Buğra (`IT-17`) |
+| `OI-03` | Resolved-late tickets return `overdue = false` (SLA stopped). `UR-05`/`UR-06` may need a "breached" indicator on the dashboard. **Decision (Buğra, `IT-17`):** `SR-11` v1.0 reports *currently* overdue tickets only, as written. A late-resolution ("breached") count is a new requirement candidate for v1.1, to confirm with the simulated client. | PR #4 review | Team |
+| `OI-05` | ✅ **Closed (`IT-17`).** `AuditEntry` accepts a null `actorId`, and the domain services do not reject a blank `actorId` either. Form-Based Spec #1 marks `actorId` as required. Now enforced at the REST boundary: `PATCH /api/tickets/{id}/status` returns `400 VALIDATION_ERROR` for a missing or blank `actorId` (`TicketApiTest.blankActorIdReturns400`). | TDD #5 self-review | Buğra |
+| `OI-04` | ✅ **Closed (`IT-17`).** `ApiExceptionHandler` maps domain exceptions to `400 VALIDATION_ERROR` / `400 RESOLUTION_NOTE_REQUIRED` / `403 UNAUTHORIZED_TRANSITION` / `404 TICKET_NOT_FOUND` / `409 INVALID_STATE_TRANSITION` / `409 REOPEN_LIMIT_EXCEEDED`. When several guards fail, the state-machine check (`409`) is reported before the role check (`403`). | SRS assembly | Buğra |
 
 ### 9.3 Related Documents
 [Proposal](01-proposal.md) · [Kanban Board & Tasks](02-kanban-board-and-week1-tasks.md) · [Kanban Flow Metrics](kanban-flow-metrics.md) · [Elicitation Notes](elicitation-notes.md)

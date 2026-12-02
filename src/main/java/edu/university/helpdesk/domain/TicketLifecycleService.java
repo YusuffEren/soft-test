@@ -170,7 +170,7 @@ public class TicketLifecycleService {
 
     private String requireValidResolutionNote(String note) {
         if (note == null || note.isBlank() || note.trim().length() < MIN_RESOLUTION_NOTE_LENGTH) {
-            throw new TicketValidationException(
+            throw new ResolutionNoteRequiredException(
                     "Resolution note must be non-blank and at least " + MIN_RESOLUTION_NOTE_LENGTH + " characters"
             );
         }
