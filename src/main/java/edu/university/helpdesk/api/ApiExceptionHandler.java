@@ -6,6 +6,7 @@ import edu.university.helpdesk.domain.ResolutionNoteRequiredException;
 import edu.university.helpdesk.domain.TicketNotFoundException;
 import edu.university.helpdesk.domain.TicketValidationException;
 import edu.university.helpdesk.domain.UnauthorizedTransitionException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -54,6 +55,13 @@ public class ApiExceptionHandler {
     @ExceptionHandler(TicketNotFoundException.class)
     ResponseEntity<ApiError> notFound(TicketNotFoundException ex) {
         return error(HttpStatus.NOT_FOUND, "TICKET_NOT_FOUND", ex.getMessage());
+    }
+
+    // R-07: another request changed the same ticket first; the client should reload and retry.
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    ResponseEntity<ApiError> concurrentUpdate(OptimisticLockingFailureException ex) {
+        return error(HttpStatus.CONFLICT, "CONCURRENT_UPDATE",
+                "The ticket was changed by another request; reload it and try again");
     }
 
     private static ResponseEntity<ApiError> error(HttpStatus status, String code, String message) {

@@ -9,6 +9,7 @@ import edu.university.helpdesk.domain.TicketRepository;
 import edu.university.helpdesk.domain.TicketStatus;
 import edu.university.helpdesk.domain.TicketValidationException;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -61,6 +62,12 @@ public class TicketController {
         return toResponse(findTicket(ticketId));
     }
 
+    /**
+     * Load → guard → transition → audit → save run in one transaction (SR-10): either the new state and its
+     * audit entry are both stored, or neither is. A concurrent change to the same ticket fails the
+     * {@code @Version} check at commit and is answered with {@code 409 CONCURRENT_UPDATE} (R-07).
+     */
+    @Transactional
     @PatchMapping("/{ticketId}/status")
     public TicketResponse changeStatus(@PathVariable UUID ticketId, @RequestBody StatusChangeRequest request) {
         requireField(request.targetStatus(), "targetStatus");
@@ -71,17 +78,14 @@ public class TicketController {
         }
 
         Ticket ticket = findTicket(ticketId);
-        // One status change per ticket at a time; replaced by optimistic locking in the JPA adapter.
-        synchronized (ticket) {
-            if (request.targetStatus() == TicketStatus.ASSIGNED) {
-                lifecycleService.assign(ticket, request.actorId(), request.actorRole(), request.assigneeId());
-            } else {
-                lifecycleService.transition(
-                        ticket, request.targetStatus(), request.actorId(), request.actorRole(), request.note()
-                );
-            }
-            ticketRepository.save(ticket);
+        if (request.targetStatus() == TicketStatus.ASSIGNED) {
+            lifecycleService.assign(ticket, request.actorId(), request.actorRole(), request.assigneeId());
+        } else {
+            lifecycleService.transition(
+                    ticket, request.targetStatus(), request.actorId(), request.actorRole(), request.note()
+            );
         }
+        ticketRepository.save(ticket);
         return toResponse(ticket);
     }
 

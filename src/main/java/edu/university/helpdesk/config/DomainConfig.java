@@ -1,8 +1,6 @@
 package edu.university.helpdesk.config;
 
 import edu.university.helpdesk.domain.AuditTrail;
-import edu.university.helpdesk.domain.InMemoryAuditTrail;
-import edu.university.helpdesk.domain.InMemoryTicketRepository;
 import edu.university.helpdesk.domain.ServiceDashboardService;
 import edu.university.helpdesk.domain.SlaEvaluationService;
 import edu.university.helpdesk.domain.TicketFactory;
@@ -14,8 +12,8 @@ import org.springframework.context.annotation.Configuration;
 import java.time.Clock;
 
 /**
- * Wires the framework-free domain services into Spring. The in-memory adapters are replaced by the
- * JPA/PostgreSQL adapters in the persistence work item (SR-10).
+ * Wires the framework-free domain services into Spring. The persistence ports (TicketRepository,
+ * AuditTrail) are provided by the JPA adapters in {@code edu.university.helpdesk.persistence} (SR-10).
  */
 @Configuration
 public class DomainConfig {
@@ -31,11 +29,6 @@ public class DomainConfig {
     }
 
     @Bean
-    public AuditTrail auditTrail() {
-        return new InMemoryAuditTrail();
-    }
-
-    @Bean
     public TicketLifecycleService ticketLifecycleService(Clock clock, AuditTrail auditTrail) {
         return new TicketLifecycleService(clock, auditTrail);
     }
@@ -43,11 +36,6 @@ public class DomainConfig {
     @Bean
     public SlaEvaluationService slaEvaluationService(Clock clock) {
         return new SlaEvaluationService(clock);
-    }
-
-    @Bean
-    public TicketRepository ticketRepository() {
-        return new InMemoryTicketRepository();
     }
 
     @Bean
