@@ -1,11 +1,28 @@
 # Individual Task Guide — Buğra
 
 **Role Focus:** CI/CD Pipeline, Persistence, Docker Packaging & Acceptance Testing  
-**Current Turn Status:** ✅ **Rotation 2 done — waiting for Yusuf to review PR #6**
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 3 — Week 4)**
 
 ---
 
-## 0. Rotation 2 — What You Must Do Right Now (After PR #5)
+## 0. Rotation 3 — What You Must Do Right Now (After PR #10)
+- [ ] **Step 1 — Review & Merge Alper's PR #10 (`feat/IT-21-integration-and-fault-injection`):**
+  1. Verify CI is **GREEN** (72 tests).
+  2. Review the JPA adapters in `edu.university.helpdesk.persistence`. Suggested focus:
+     * entity mapping and column sizes;
+     * the transaction boundary on `PATCH /status`;
+     * `@Version` with the `409 CONCURRENT_UPDATE` mapping.
+  3. Check that the 4 integration tests and `docs/testing/fault-injection.md` are convincing evidence.
+  4. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Docker & Test Deployment (Week 4):**
+  1. Add a `Dockerfile` and a `docker-compose.yml` (App + PostgreSQL + synthetic seed data). Add the `org.postgresql:postgresql` runtime dependency and set `spring.datasource.url` / username / password through environment variables. The JPA adapters work unchanged; `spring.jpa.hibernate.ddl-auto=update` creates the tables.
+  2. Re-run `TicketPersistenceIntegrationTest` against PostgreSQL (e.g. a Testcontainers or Compose profile) to close `R-06`, and confirm the `@Version` conflict test there (`R-07`).
+  3. Write `docs/setup-guide.md` and **3 Acceptance Tests** (Scenarios 1–3).
+  4. Push, open a PR, and request **Yusuf** as reviewer.
+
+---
+
+## 0b. Rotation 2 — Completed
 - [x] Rotation 1 Complete: Reviewed & merged PR #2 (`IT-13`), delivered PR #3 (`IT-16` TDD #3).
 - [x] **Step 1 — Review & Merge Alper's PR #5 (`feat/IT-14-srs-and-integration`):**
   1. Open PR #5 on https://github.com/YusuffEren/soft-test/pulls (`IT-14` Class Diagram + SRS v1 + TDD #5 Audit Trail).

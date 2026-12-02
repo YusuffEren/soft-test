@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * IT-17 — REST endpoints and exception → HTTP mapping (Form-Based Spec #1, OI-04, OI-05).
- * Controller + domain services + in-memory persistence adapters, wired by Spring.
+ * Controller + domain services + JPA persistence adapters (embedded H2), wired by Spring.
  */
 @SpringBootTest
 @AutoConfigureMockMvc

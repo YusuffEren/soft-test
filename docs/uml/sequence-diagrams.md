@@ -5,7 +5,7 @@
 **Version:** 1.0 (matches the REST layer and domain services after TDD #6)  
 **Linked Requirements:** `SR-03..SR-07`, `SR-09`, `SR-10`, `NFR-03`; Form-Based Spec #1; Decision Table `R1`, `R3`, `R5`, `R8`, `R9`
 
-Participants are the real classes in `edu.university.helpdesk`. `TicketRepository` and `AuditTrail` are ports; today they are wired to the in-memory adapters (`DomainConfig`), and the JPA/PostgreSQL adapters will replace them without changing these interactions.
+Participants are the real classes in `edu.university.helpdesk`. `TicketRepository` and `AuditTrail` are ports. Since `IT-21` they are wired to the JPA adapters (`PersistenceConfig`); the switch from the in-memory adapters did not change these interactions.
 
 ---
 

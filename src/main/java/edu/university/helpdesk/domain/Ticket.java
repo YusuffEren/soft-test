@@ -42,6 +42,34 @@ public class Ticket {
         this.slaDeadline = slaDeadline;
     }
 
+    /**
+     * Rebuilds a ticket from stored state (persistence adapters only). Unlike the creation path through
+     * {@link TicketFactory}, it also restores the fields that lifecycle transitions set later.
+     */
+    public static Ticket rehydrate(
+            UUID id,
+            String title,
+            String description,
+            TicketCategory category,
+            TicketPriority priority,
+            String requesterId,
+            String assigneeId,
+            TicketStatus status,
+            int reopenCount,
+            Instant createdAt,
+            Instant slaDeadline,
+            String resolutionNote,
+            Instant resolvedAt
+    ) {
+        Ticket ticket = new Ticket(
+                id, title, description, category, priority, requesterId, status, reopenCount, createdAt, slaDeadline
+        );
+        ticket.assigneeId = assigneeId;
+        ticket.resolutionNote = resolutionNote;
+        ticket.resolvedAt = resolvedAt;
+        return ticket;
+    }
+
     public UUID getId() {
         return id;
     }
