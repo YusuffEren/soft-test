@@ -3,7 +3,7 @@
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
 **Maintainer:** Yusuf (with Alper & Buğra)
 
-This log records **three genuine defects** discovered during peer review, persistence/database integration testing, and CI verification—not fabricated counts. Each defect is linked to its root cause, corrective commit, regression test, and process/pipeline lesson.
+This log records **three genuine defects** discovered during peer review, PostgreSQL integration testing, and CI verification—not fabricated counts. Each defect is linked to its root cause, corrective commit, regression test, and process/pipeline lesson.
 
 ---
 
@@ -11,8 +11,8 @@ This log records **three genuine defects** discovered during peer review, persis
 
 | Defect ID | Category | Severity | Discovery Method | Affected Behavior / Req | Corrective Revision | Regression / Prevention |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **DEF-01** | Boundary / Persistence Integration | High | PR #10 Peer Review | Over-long notes (>1000) or user IDs (>255) returned HTTP `500` instead of `400` (`SR-02`, `SR-06`, `SR-12`) | `ee89cdd` (RED) → `250a5bc` (GREEN) in PR #11 | 5 domain tests (`InputLengthLimitTest`) + API tests (`TicketApiTest`) + `CR-02` |
-| **DEF-02** | Integration / Data Precision | Medium | Noticed on H2 in PR #10; reproduced on PostgreSQL 16 in `IT-22` | `POST /api/tickets` timestamps (JVM clock precision) did not equal `GET /api/tickets/{id}` timestamps (DB-stored microsecond precision) (`SR-08`, `SR-10`) | `ab018ff` in PR #11 | `TicketPersistencePostgresTest` + Acceptance Scenarios 1–3 |
+| **DEF-01** | Boundary / Persistence Integration | High | PR #10 Peer Review | Over-long notes (>1000) or user IDs (>255) returned HTTP `500` instead of `400` (`SR-02`, `SR-06`, `SR-12`) | `ee89cdd` (RED) → `250a5bc` (GREEN) in PR #11 | 5 domain tests (`InputLengthLimitTest`) + 2 API tests (`TicketApiTest`) + `CR-02` |
+| **DEF-02** | Integration / Data Precision | Medium | PostgreSQL 16 Integration Test in `IT-22` *(risk anticipated in PR #10)* | `POST /api/tickets` timestamps (nanoseconds) did not equal `GET /api/tickets/{id}` timestamps (microseconds in PostgreSQL) (`SR-08`, `SR-10`) | `ab018ff` in PR #11 | `TicketPersistencePostgresTest` + Acceptance Scenarios 1–3 |
 | **DEF-03** | CI Pipeline / Environment Config | High | Docker Engine 29 + CI Inspection (`IT-22`) | Testcontainers `1.20.6` failed with HTTP 400 and **silently skipped** all PostgreSQL & acceptance tests while CI stayed green (`R-15`) | `48b8fea`, `6ee10ee` in PR #11 | Pinned Testcontainers `1.21.4` + **new CI gate step** *"Verify Docker-backed tests ran"* |
 
 ---
@@ -25,19 +25,19 @@ This log records **three genuine defects** discovered during peer review, persis
 * **Root Cause:** Domain validation (`SR-01`/`SR-02`/`SR-06` v1.0) only specified minimum note length (≥ 10) and non-blank user IDs, omitting upper bounds matching database column widths; `ApiExceptionHandler` had no safety-net handler for `DataIntegrityViolationException`.
 * **Corrective Action:**
   1. Logged **`CR-02`** in `docs/change-log.md`.
-  2. Followed TDD (`ee89cdd` RED: 6 failing tests across `InputLengthLimitTest` [5 domain tests] and `TicketApiTest` → `250a5bc` GREEN): added `InputLimits` (`MAX_NOTE_LENGTH = 1000`, `MAX_USER_ID_LENGTH = 255`) enforced in `TicketFactory` and `TicketLifecycleService`, plus a `DataIntegrityViolationException` → `400 VALIDATION_ERROR` mapper in `ApiExceptionHandler` that never exposes raw SQL details (`SR-12`).
-* **Regression Evidence:** `InputLengthLimitTest` (5 domain tests) + `TicketApiTest` + CI run `46925637345` (89/89 passing).
+  2. Followed TDD (`ee89cdd` RED: added 5 domain tests in `InputLengthLimitTest` + 2 API tests in `TicketApiTest`, with 6 failing in RED → `250a5bc` GREEN): added `InputLimits` (`MAX_NOTE_LENGTH = 1000`, `MAX_USER_ID_LENGTH = 255`) enforced in `TicketFactory` and `TicketLifecycleService`, plus a `DataIntegrityViolationException` → `400 VALIDATION_ERROR` mapper in `ApiExceptionHandler` that never exposes raw SQL details (`SR-12`).
+* **Regression Evidence:** 5 domain tests in `InputLengthLimitTest` + 2 API tests in `TicketApiTest` + CI run `46925637345`.
 * **Lesson & Change Produced:** **Requirement + Test change (`CR-02`)** — whenever a persisted string field is mapped, its maximum column length must be enforced in the domain layer and covered by boundary tests.
 
 ---
 
-### `DEF-02` — Sub-Microsecond Timestamp Mismatch Between `POST` and Database `GET`
-* **Symptom:** `createdAt` and `slaDeadline` returned immediately by `POST /api/tickets` carried full JVM `Clock.systemUTC()` nanosecond precision, whereas `GET /api/tickets/{id}` returned the database-persisted value truncated to microseconds, causing round-trip timestamp equality checks to fail.
-* **Discovery Method:** First noticed during `IT-21` (PR #10) on H2 and logged as an open item in PR #10's description; reproduced against PostgreSQL 16 `timestamptz` during `IT-22`, which drove the fix.
-* **Root Cause:** Production `DomainConfig` wired `Clock.systemUTC()` (nanosecond precision on modern JVMs), while relational `TIMESTAMP WITH TIME ZONE` storage persists microsecond precision.
-* **Corrective Action:** Updated `DomainConfig` (`ab018ff`) to provide `Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000))` so application-generated timestamps match persisted microsecond precision deterministically before write.
+### `DEF-02` — Nanosecond vs. Microsecond Timestamp Mismatch on PostgreSQL
+* **Symptom:** `createdAt` and `slaDeadline` returned immediately by `POST /api/tickets` carried full JVM `Clock.systemUTC()` nanosecond precision, whereas `GET /api/tickets/{id}` returned microsecond precision stored by PostgreSQL `timestamptz`, causing round-trip equality assertions to fail.
+* **Discovery Method:** Anticipated as an open precision risk in PR #10's (`IT-21`) description and subsequently observed/reproduced when running `TicketPersistencePostgresTest` and HTTP acceptance tests against real PostgreSQL 16 via Testcontainers in `IT-22`.
+* **Root Cause:** Production `DomainConfig` wired `Clock.systemUTC()` (nanosecond precision on modern JVMs), whereas PostgreSQL `timestamptz` stores microsecond precision.
+* **Corrective Action:** Updated `DomainConfig` (`ab018ff`) to provide `Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000))` so application-generated timestamps match PostgreSQL storage precision deterministically before write.
 * **Regression Evidence:** `TicketPersistencePostgresTest` and `Scenario1`–`Scenario3` acceptance tests verify exact `createdAt` and `slaDeadline` round-trip equality against PostgreSQL 16 (CI run `46925637345`).
-* **Lesson & Change Produced:** **Clock precision & CI database policy** — align the injected application `Clock` tick resolution with the persistence layer's timestamp resolution, and execute integration/acceptance tests against the target PostgreSQL engine in CI.
+* **Lesson & Change Produced:** **Test environment & clock policy** — H2 in-memory tests alone do not catch target-database timestamp precision semantics; align the injected `Clock` resolution with the target database and run integration/acceptance suites against PostgreSQL 16 in CI.
 
 ---
 

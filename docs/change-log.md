@@ -2,7 +2,8 @@
 
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
 **Maintainer:** Yusuf (with Alper & Buğra)  
-**Baseline:** `docs/03-requirements-baseline.md` v1.0, `docs/srs.md` v1.0
+**Baseline:** `docs/03-requirements-baseline.md` v1.0, `docs/srs.md` v1.0  
+*(ID Note — `OI-07`: `CR-01` and `CR-02` in this file denote **Change Requests**, distinct from the preliminary **Candidate Requirements** `CR-01..CR-03` in the frozen Week 1 Proposal `docs/01-proposal.md` §6.)*
 
 ---
 
@@ -61,5 +62,5 @@
   * `ApiExceptionHandler` maps any residual `DataIntegrityViolationException` to HTTP `400 VALIDATION_ERROR` with a generic safe message and zero SQL details.
 
 ### 3. Verification & Regression Results
-* **TDD Trail (PR #11):** `ee89cdd` (RED: 6 failing tests across `InputLengthLimitTest` [5 domain tests, 1 boundary pass + 4 fail] and `TicketApiTest` [2 HTTP boundary tests]) → `250a5bc` (GREEN: `InputLimits` + `ApiExceptionHandler` fix).
+* **TDD Trail (PR #11):** `ee89cdd` (RED: added 5 domain tests in `InputLengthLimitTest` + 2 API tests in `TicketApiTest`; 6 of the 7 new tests failed in RED while the valid 1000-char boundary passed) → `250a5bc` (GREEN: `InputLimits` + `ApiExceptionHandler` fix).
 * **Regression Results:** All **89/89 tests** (unit, JPA/H2 integration, PostgreSQL 16 integration, and 3 HTTP acceptance tests) pass in GitHub Actions CI run `46925637345` with **98.8% domain line coverage**.

@@ -11,7 +11,7 @@
 
 | Req ID | Capability | Automated Verification Evidence | Simulated Client Verdict |
 | :--- | :--- | :--- | :--- |
-| **UR-01** | Submit & classify IT tickets (`SR-01`, `SR-02` v1.1) | `TicketCreationTest` (8), `InputLengthLimitTest` (5) + API boundary tests, `TicketApiTest`, `Scenario1NormalLifecycleAcceptanceTest` | ✅ **Accepted** |
+| **UR-01** | Submit & classify IT tickets (`SR-01`, `SR-02` v1.1) | `TicketCreationTest` (9), `InputLengthLimitTest` (5 domain) + 2 API boundary tests in `TicketApiTest`, `Scenario1NormalLifecycleAcceptanceTest` | ✅ **Accepted** |
 | **UR-02** | Manager-only assignment to technicians (`SR-03`) | `TicketLifecycleTest` (11), `Scenario1` & `Scenario2` Acceptance Tests | ✅ **Accepted** |
 | **UR-03** | Controlled lifecycle, role checks, mandatory resolution notes & audit trail (`SR-04..06`, `SR-10`) | `TicketLifecycleTest`, `TicketAuditTrailTest` (7), `TicketPersistenceIntegrationTest` & `TicketPersistencePostgresTest` | ✅ **Accepted** |
 | **UR-04** | Fair reopening limit (`reopenCount < 2`, `SR-07`) | `TicketReopenLimitTest` (7), `Scenario3BoundariesAndConcurrencyAcceptanceTest` | ✅ **Accepted** |
