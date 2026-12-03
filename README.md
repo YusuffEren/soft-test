@@ -9,8 +9,8 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Individual Task Guides (Turn-by-Turn)
 * [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 4 done (Merged PR #11 `IT-22`; opened PR #12 with `CR-02`, Defect Log, Client Acceptance, Evidence Index & Final Report draft)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 4)** (Review PR #12 → Independent Setup Trial `NFR-04`, Process Improvement #2, Independent Review `docs/srs.md` §10 & AI Usage Log)
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ⏳ Final turn (Review Alper's PR → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (Merged PR #12; opened PR #13 with Process Improvement #2, SRS v1.2 & AI/Dependency Log). Still open: Independent Setup Trial `NFR-04`, Independent Review `docs/srs.md` §10, `CONF-03`
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW (Final)** (Review & merge PR #13 → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
 
 ## Project Documentation
 * [Master Evidence Index](docs/evidence-index.md)
