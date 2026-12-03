@@ -1,0 +1,16 @@
+diff --git a/src/main/java/edu/university/helpdesk/persistence/TicketEntity.java b/src/main/java/edu/university/helpdesk/persistence/TicketEntity.java
+index 6e224a6..53c6fe1 100644
+--- a/src/main/java/edu/university/helpdesk/persistence/TicketEntity.java
++++ b/src/main/java/edu/university/helpdesk/persistence/TicketEntity.java
+@@ -65,6 +65,11 @@ public class TicketEntity {
+     @Column(name = "resolved_at")
+     private Instant resolvedAt;
+ 
++    // v1.1.0 (rollback rehearsal): intake channel of the ticket. FAULT: declared NOT NULL with no default
++    // for existing rows, so `ddl-auto=update` cannot add the column to a table that already has data.
++    @Column(name = "channel", nullable = false, length = 16)
++    private String channel = "PORTAL";
++
+     @Version
+     private long version;
+ 

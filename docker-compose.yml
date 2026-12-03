@@ -19,7 +19,8 @@ services:
 
   app:
     build: .
-    image: soft-test:local
+    # APP_VERSION selects the image tag, e.g. APP_VERSION=1.0.0 docker compose up -d --no-build app (rollback, docs/release/)
+    image: soft-test:${APP_VERSION:-local}
     depends_on:
       db:
         condition: service_healthy
