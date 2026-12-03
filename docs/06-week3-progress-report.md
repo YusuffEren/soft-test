@@ -39,10 +39,10 @@ By the Week 3 checkpoint, the team has delivered a working, fully tested Java 21
 ---
 
 ## 4. Initial NFR Checks & Kanban Process Improvement #1
-* **NFR-02 (Determinism):** Verified — 0% flakiness across all CI runs using injected UTC `java.time.Clock`.
-* **NFR-03 (Authorization Integrity):** Verified — 100% of unauthorized role/ownership transitions return HTTP `403 Forbidden` with 0 state mutations (`TicketLifecycleTest` + `TicketApiTest`).
+* **NFR-02 (Determinism):** Partially verified — no test failed intermittently in any CI run thanks to the injected UTC `java.time.Clock` (explicit 10-consecutive-run record scheduled before final delivery).
+* **NFR-03 (Authorization Integrity):** Partially verified — core unauthorized role/ownership transitions return HTTP `403 Forbidden` with 0 state mutations (`TicketLifecycleTest` + `TicketApiTest`); full 3 roles × 6 states matrix test pending (`docs/srs.md` §6.3).
 * **NFR-01 (Dashboard Performance ≤ 200 ms for 1,000 tickets) & NFR-04 (Independent Setup ≤ 15 min):** Scheduled for Week 4–5 once Docker Compose + PostgreSQL deployment is live.
-* **Process Improvement #1:** Documented with before/after metrics in `docs/kanban-flow-metrics.md` (pre-merge review compliance rose from 67% in Rotation 1 to 100% in Rotation 2, and PR review turnaround dropped from an 18h bottleneck on PR #2 to <30 min on PRs #3–#5).
+* **Process Improvement #1:** Documented with before/after metrics in `docs/kanban-flow-metrics.md` (pre-merge review compliance rose from **66.7% (2 of 3 PRs)** in Rotation 1 to **100%** in Rotation 2+, and max `In Review` wait dropped from **~17.8 h** on PR #2 to **< 30 min** on PRs #3–#5).
 
 ---
 

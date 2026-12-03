@@ -2,17 +2,18 @@ package edu.university.helpdesk.domain;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Optional;
 
 public enum TicketPriority {
-    LOW(Duration.ofHours(72), null),
-    MEDIUM(Duration.ofHours(24), null),
-    HIGH(Duration.ofHours(8), Duration.ofMinutes(60)),
-    CRITICAL(Duration.ofHours(2), Duration.ZERO);
+    LOW(Duration.ofHours(72), Optional.empty()),
+    MEDIUM(Duration.ofHours(24), Optional.empty()),
+    HIGH(Duration.ofHours(8), Optional.of(Duration.ofMinutes(60))),
+    CRITICAL(Duration.ofHours(2), Optional.of(Duration.ZERO));
 
     private final Duration slaDuration;
-    private final Duration escalationGracePeriod;
+    private final Optional<Duration> escalationGracePeriod;
 
-    TicketPriority(Duration slaDuration, Duration escalationGracePeriod) {
+    TicketPriority(Duration slaDuration, Optional<Duration> escalationGracePeriod) {
         this.slaDuration = slaDuration;
         this.escalationGracePeriod = escalationGracePeriod;
     }
@@ -28,12 +29,11 @@ public enum TicketPriority {
      * MEDIUM and LOW never auto-escalate.
      */
     public boolean isEscalated(Instant now, Instant slaDeadline) {
-        if (escalationGracePeriod == null || !now.isAfter(slaDeadline)) {
+        if (!now.isAfter(slaDeadline)) {
             return false;
         }
-        if (escalationGracePeriod.isZero()) {
-            return true;
-        }
-        return !now.isBefore(slaDeadline.plus(escalationGracePeriod));
+        return escalationGracePeriod
+                .map(grace -> !now.isBefore(slaDeadline.plus(grace)))
+                .orElse(false);
     }
 }

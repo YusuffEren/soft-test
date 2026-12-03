@@ -74,9 +74,9 @@ stateDiagram-v2
 ```
 
 ### How This Model Relates to Requirements & Evolution
-* **Enforced Guards:**
-  * `OPEN → ASSIGNED` requires `MANAGER` (`SR-03`).
-  * `IN_PROGRESS → RESOLVED` requires a non-blank resolution note of at least 10 characters (`SR-06`).
+* **Enforced Guards (v1.1):**
+  * `OPEN → ASSIGNED` requires `MANAGER` (`SR-03`) and `assigneeId` length ≤ 255 (`CR-02`).
+  * `IN_PROGRESS → RESOLVED` requires a non-blank resolution note of 10–1,000 characters (`SR-06` v1.1, `CR-02`).
   * `RESOLVED → REOPENED` requires `reopenCount < 2` (`SR-07`, `CONF-01`); a 3rd attempt throws `ReopenLimitExceededException` and leaves the ticket in `RESOLVED`.
   * `CLOSED` is a terminal state; no outgoing transitions are permitted (`SR-04`).
-* **Planned Evolution (Week 3–4 Change Challenge):** When the Priority-Based Escalation Policy is introduced in Week 3, overdue `HIGH`/`CRITICAL` tickets in active states (`OPEN`, `ASSIGNED`, `IN_PROGRESS`, `REOPENED`) will carry an escalation flag/rule, and this diagram will be updated in v1.1 alongside `docs/change-log.md`.
+* **Implemented Evolution (`CR-01` v1.1 — Priority-Based Escalation Policy):** Rather than adding a separate persisted state that could conflict with lifecycle statuses, `SlaEvaluationService` computes `escalated` dynamically alongside `overdue` for active states (`OPEN`, `ASSIGNED`, `IN_PROGRESS`, `REOPENED`): `CRITICAL` when `now > slaDeadline`, `HIGH` when `now >= slaDeadline + 60m`, and `false` for `MEDIUM`/`LOW` and stopped states (`RESOLVED`, `CLOSED`). Reopened tickets retain their original `slaDeadline` (`OI-06`, `docs/change-log.md`).

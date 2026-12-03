@@ -1,19 +1,18 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 4 — Active)**
+**Current Turn Status:** ✅ **Rotation 4 Completed — Handed off to Alper (PR #12)**
 
 ---
 
-## 0. Rotation 4 — What You Must Do Right Now (After Buğra's `IT-22` PR)
-- [ ] **Step 1 — Review & Merge Buğra's `IT-22` PR (`feat/IT-22-docker-test-deployment`):**
-  1. Verify CI is **GREEN**, including the new step *"Verify Docker-backed tests ran"* (PostgreSQL + acceptance tests must not be skipped).
-  2. Suggested review focus:
-     * the 3 acceptance tests against Scenarios 1–3 in `docs/05-scenarios-and-acceptance-criteria.md`;
-     * `docker-compose.yml` (local trust authentication, no published database port) and the seed data;
-     * try `docs/setup-guide.md` §3–§4 yourself if you have Docker; any undocumented step is an `NFR-04` finding.
-  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
-- [ ] **Step 2 — Week 5–6 work** per `docs/06-week3-progress-report.md` §5 (Change #2, defect log, evidence index, release `v1.0.0`), then open the next PR with **Alper** as reviewer.
+## 0. Rotation 4 — Completed
+- [x] **Step 1 — Reviewed & merged Buğra's PR #11 (`IT-22`)** with a merge commit after verifying CI run `46925637345` (89/89 passing, 0 skipped, Docker-backed tests verified).
+- [x] **Step 2 — Week 5–6 Deliverables (`feat/IT-23-cr02-defects-and-evidence`, PR #12):**
+  * Added **`CR-02`** (Domain Input Length Bounds & Safe Persistence Error Mapping) to `docs/change-log.md`.
+  * Wrote `docs/defect-log.md` analyzing **3 genuine defects** (`DEF-01`, `DEF-02`, `DEF-03`) with root causes, corrective commits, regression tests, and pipeline/requirement lessons.
+  * Wrote `docs/client-acceptance.md` (Simulated Client acceptance & honest unresolved limitations).
+  * Created Master Evidence Index (`docs/evidence-index.md`) and Final Project Report draft (`docs/07-final-report.md`).
+  * Handed off Rotation 4 to **Alper** via PR #12.
 
 ---
 
