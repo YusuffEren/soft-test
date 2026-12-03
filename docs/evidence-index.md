@@ -53,6 +53,6 @@
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
 * **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#11 merged with `--merge`, preserving full TDD history)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
-* **Defect Learning (3 Real Defects):** [`docs/defect-log.md`](defect-log.md)
+* **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
 * **Rollback & Recovery Rehearsal + NFR-01 Benchmark:** *Scheduled in Buğra's final turn before `v1.0.0`*

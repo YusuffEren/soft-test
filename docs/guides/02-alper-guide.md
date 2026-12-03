@@ -1,7 +1,7 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** ✅ Rotation 4 done (PR #12 merged, PR #13 open for Buğra). Still open: `NFR-04`, Independent Review, `CONF-03`
+**Current Turn Status:** ✅ Rotation 4 done (PR #12 merged, PR #13 open for Buğra). `NFR-04` trial done (`DEF-04` fixed). Still open: Independent Review, `CONF-03`
 
 ---
 

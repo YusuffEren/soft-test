@@ -129,7 +129,7 @@ Set-Status @{ targetStatus = "IN_PROGRESS"; actorId = "tech1"; actorRole = "TECH
 Set-Status @{ targetStatus = "RESOLVED"; actorId = "tech1"; actorRole = "TECHNICIAN"; note = "Reimaged the disk and verified a clean boot" }
 ```
 
-Expected: the last command prints a ticket with `status : RESOLVED`. *(Not yet run on Windows by the author; the Week 5 Independent Setup Trial should confirm it.)*
+Expected: the last command prints a ticket with `status : RESOLVED`. *(Confirmed on Windows 11 in the `NFR-04` trial on 2026-12-03, see §9.)*
 
 ---
 
@@ -167,6 +167,7 @@ Requires **JDK 21** (CI uses Temurin 21) and a running Docker daemon.
 | `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another program uses 8080 | `docker compose down`, then `APP_PORT=8081 docker compose up -d` and use port 8081. |
 | `/api/health` gives no answer for > 1 min | App still starting or crashed | `docker compose logs app`; look for `Started HelpDeskApplication` or an exception. |
 | `"code":"VALIDATION_ERROR"` on create | A field is outside the rules (title 3–120 characters, description 10–1000, valid category and priority) | Fix the JSON; the message names the field. |
+| `docker compose up --build` fails with `/bin/sh: 1: ./mvnw: not found` (exit code 127) | Windows clone made before `0a5dba9`: Git for Windows (`core.autocrlf=true`) checked `mvnw` out with CRLF line endings (`DEF-04`) | Pull the latest code (`.gitattributes` keeps `mvnw` in LF and the `Dockerfile` strips CR), or clone again, then retry §3. |
 | Tests show `Skipped` for `*Postgres*` / `*AcceptanceTest` | Docker not reachable from the tests | Start Docker; on Docker Engine 29+, Testcontainers must be ≥ 1.21.4 (already set in `pom.xml`). |
 
 ---
@@ -187,4 +188,5 @@ Endpoints: `POST /api/tickets` · `GET /api/tickets/{id}` · `PATCH /api/tickets
 | Date | Who | Machine | Clean clone → `RESOLVED` | Undocumented steps | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-02 | Buğra (author) | macOS, Apple Silicon, Docker 29.8 | `up` → healthy in 82 s; smoke test steps < 1 min | 0 | Author run, not an independent trial. Restarting `app` kept all data (31 tickets) and skipped the seed. |
-| *pending* | *Alper (Independent Setup Trial, Week 5)* | | | | Fill in after the trial. It must be someone other than the author. |
+| 2026-12-03 | Alper (trial 1) | Windows 11 Pro, Git for Windows 2.49 (default `core.autocrlf=true`), Docker Desktop 4.64 / Engine 29.2 | **Failed** at §3 after 43 s: `docker compose up --build` stopped with `./mvnw: not found` (exit 127) | — | Clone of `main` at `7209a89`. Root cause: CRLF `mvnw` (`DEF-04`). Fixed in `0a5dba9` (`.gitattributes` + `Dockerfile`). Commands were executed by Alper's AI assistant (Claude Code) on Alper's machine while Alper watched, following the guide verbatim, so the time excludes a person reading and typing. |
+| 2026-12-03 | Alper (trial 2) | Same machine | **73 s** total: clone 1 s; `up --build` returned after 65 s; health `UP` 6 s later; §4.7 PowerShell block to `RESOLVED` in about 1 s | 0 | Clone of `feat/IT-24-setup-trial-and-pi2` at `0a5dba9` (the fix was not on `main` yet). Dashboard showed 30 seeded tickets, 5 per status. The JDK base image was already cached from trial 1, so a first run without any cache will take longer. Commands were executed by Alper's AI assistant (Claude Code) on Alper's machine while Alper watched, following the guide verbatim, so the time excludes a person reading and typing. |

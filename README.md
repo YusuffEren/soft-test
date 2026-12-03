@@ -9,7 +9,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Individual Task Guides (Turn-by-Turn)
 * [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 4 done (Merged PR #11 `IT-22`; opened PR #12 with `CR-02`, Defect Log, Client Acceptance, Evidence Index & Final Report draft)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (Merged PR #12; opened PR #13 with Process Improvement #2, SRS v1.2 & AI/Dependency Log). Still open: Independent Setup Trial `NFR-04`, Independent Review `docs/srs.md` §10, `CONF-03`
+* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (Merged PR #12; opened PR #13 with Process Improvement #2, SRS v1.2 & AI/Dependency Log). `NFR-04` trial done (found and fixed `DEF-04`). Still open: Independent Review `docs/srs.md` §10, `CONF-03`
 * [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW (Final)** (Review & merge PR #13 → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
 
 ## Project Documentation
@@ -23,7 +23,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
 * [Week 3 Integrated Progress Report](docs/06-week3-progress-report.md)
 * [Requirements Change Log (`CR-01` & `CR-02`)](docs/change-log.md)
-* [Defect Log & Root-Cause Learning (3 Real Defects)](docs/defect-log.md)
+* [Defect Log & Root-Cause Learning (4 Real Defects)](docs/defect-log.md)
 * [Simulated Client Acceptance & Limitations](docs/client-acceptance.md)
 * [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)

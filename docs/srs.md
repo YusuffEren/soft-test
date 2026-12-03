@@ -27,7 +27,7 @@
 | 1.0.1 | 2026-12-01 | Buğra | Sequence diagrams added to §7 (`IT-17`); REST endpoints and error mapping implemented (`OI-04`, `OI-05` closed); TDD #6 dashboard (`SR-11`); `OI-01`/`OI-03` decided for the dashboard |
 | 1.1 | 2026-12-02 | Alper | Risk register link from `IT-09` (PR #7) included; `CR-01` Priority-Based Escalation Policy reflected (`SR-09` v1.1, `SR-11` v1.1; glossary, traceability, §8, class diagram); `SR-10` persistence implemented with JPA/H2 and 4 integration tests (`IT-21`); fault injection evidence linked; `OI-06` (reopened tickets and escalation) logged. Independent Review still pending |
 | 1.2 | 2026-12-02 | Alper | `CR-02` Domain Input Length Bounds reflected (`SR-02`, `SR-06`, `SR-12` v1.1; §6.1, traceability, §8); `SR-10`/`SR-11` verified on PostgreSQL 16 and 3 acceptance tests linked (`IT-22`); `OI-07` (`CR-` ID collision with the proposal) logged. Independent Review and `CONF-03` still pending |
-| 1.2.1 | 2026-12-03 | Alper | After PR #12 (`IT-23`) merged: `OI-02` closed (`TicketCreationTest.computesSlaDeadlinesForAllFourPrioritiesPerSr08`) and `OI-07` closed (ID note in the Change Log header). Independent Review and `CONF-03` still pending |
+| 1.2.1 | 2026-12-03 | Alper | After PR #12 (`IT-23`) merged: `OI-02` closed (`TicketCreationTest.computesSlaDeadlinesForAllFourPrioritiesPerSr08`) and `OI-07` closed (ID note in the Change Log header); `NFR-04` trial recorded (`DEF-04`). Independent Review and `CONF-03` still pending |
 
 ---
 
@@ -134,7 +134,8 @@ Precise operation contracts and the authorization matrix are in:
 | Scenarios 1–3 (acceptance) | Normal lifecycle; unauthorized and invalid transitions; SLA and reopen-limit boundaries plus concurrent requests. Run over real HTTP against PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
 | `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
 | `NFR-03` | `ensureAuthorized`, guards before mutation, transactional status change | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketPersistenceIntegrationTest.rejectedTransitionsLeaveTheDatabaseUnchanged` (row version and audit rows unchanged after `403`/`400`/`409`) | 🟡 Full 3 × 6 role/state suite pending |
-| `NFR-01`, `NFR-04` | — | Benchmark (Week 3/5), Independent Setup Trial (Week 5) | ⏳ Planned |
+| `NFR-01` | — | Benchmark (Week 3/5) | ⏳ Planned |
+| `NFR-04` | — | Independent Setup Trial on Windows 11, `docs/setup-guide.md` §9 (73 s after the `DEF-04` fix) | 🟡 Partially verified (commands run by an AI assistant; see `docs/client-acceptance.md`) |
 
 TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-state-machine.md) · [TDD #3](tdd/tdd-03-reopen-limit.md) · [TDD #4](tdd/tdd-04-sla-deadline.md) · [TDD #5](tdd/tdd-05-audit-trail.md) · [TDD #6](tdd/tdd-06-dashboard.md)  
 Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection on the `SR-07` boundary](testing/fault-injection.md) · [`CR-01` regression](change-log.md)
