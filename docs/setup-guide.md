@@ -141,6 +141,8 @@ Expected: the last command prints a ticket with `status : RESOLVED`. *(Confirmed
 | Start again | `docker compose up -d` | kept; seed is skipped |
 | Logs | `docker compose logs -f app` | — |
 | Start from a clean database | `docker compose down -v` then `docker compose up --build -d` | **deleted**, then re-seeded |
+| Check a deploy (health, dashboard, create, read) | `scripts/smoke-check.sh` (Git Bash on Windows) | adds 1 smoke ticket |
+| Run a specific image version / roll back | `APP_VERSION=1.0.0 docker compose up -d --no-build app` (see `docs/release/rollback-rehearsal.md`) | kept |
 | Different seed size (e.g. 1,000 tickets for the `NFR-01` benchmark) | `docker compose down -v` then `SEED_TICKET_COUNT=1000 docker compose up -d` (PowerShell: `$env:SEED_TICKET_COUNT=1000; docker compose up -d`) | re-seeded with the new count |
 
 ---

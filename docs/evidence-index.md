@@ -3,7 +3,7 @@
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
 **Team:** Yusuf, Alper, Buğra | **Methodology:** Kanban (3-person team)  
 **Repository:** https://github.com/YusuffEren/soft-test  
-**Final Assessment Release Tag:** *Pending `v1.0.0` (to be tagged by Buğra after Rollback Rehearsal & NFR-01 benchmark)*
+**Final Assessment Release Tag:** *Pending `v1.0.0`: Rollback Rehearsal and `NFR-01` benchmark are done (PR for `IT-25`); Buğra tags `v1.0.0` once that PR is merged and CI on `main` is green*
 
 ---
 
@@ -51,8 +51,9 @@
 * **Pipeline as Code:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 * **GitHub Actions Run History:** https://github.com/YusuffEren/soft-test/actions
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
-* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#11 merged with `--merge`, preserving full TDD history)
+* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#13 merged with `--merge`, preserving full TDD history)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
 * **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
-* **Rollback & Recovery Rehearsal + NFR-01 Benchmark:** *Scheduled in Buğra's final turn before `v1.0.0`*
+* **Rollback & Recovery Rehearsal:** [`docs/release/rollback-rehearsal.md`](release/rollback-rehearsal.md) (`v1.0.0` → faulty `v1.1.0` → `v1.0.0` in 3 s; restore from backup in 10 s; [`scripts/smoke-check.sh`](../scripts/smoke-check.sh))
+* **`NFR-01` Benchmark:** [`docs/testing/nfr-01-benchmark.md`](testing/nfr-01-benchmark.md) (p95 7.6–9.0 ms for 1,000 tickets, limit 200 ms; [`scripts/benchmark-dashboard.py`](../scripts/benchmark-dashboard.py))

@@ -134,11 +134,11 @@ Precise operation contracts and the authorization matrix are in:
 | Scenarios 1–3 (acceptance) | Normal lifecycle; unauthorized and invalid transitions; SLA and reopen-limit boundaries plus concurrent requests. Run over real HTTP against PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
 | `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
 | `NFR-03` | `ensureAuthorized`, guards before mutation, transactional status change | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketPersistenceIntegrationTest.rejectedTransitionsLeaveTheDatabaseUnchanged` (row version and audit rows unchanged after `403`/`400`/`409`) | 🟡 Full 3 × 6 role/state suite pending |
-| `NFR-01` | — | Benchmark (Week 3/5) | ⏳ Planned |
+| `NFR-01` | `GET /api/dashboard` (`ServiceDashboardService`, `JpaTicketRepository.findAll`) | `scripts/benchmark-dashboard.py` on the Docker Compose stack with 1,000 tickets (`docs/testing/nfr-01-benchmark.md`) | ✅ p95 7.6–9.0 ms warm, 11.0 ms cold (limit 200 ms), 0 errors |
 | `NFR-04` | — | Independent Setup Trial on Windows 11, `docs/setup-guide.md` §9 (73 s after the `DEF-04` fix) | ✅ Verified (method in `docs/client-acceptance.md`) |
 
 TDD evidence: [TDD #1](tdd/tdd-01-ticket-validation.md) · [TDD #2](tdd/tdd-02-state-machine.md) · [TDD #3](tdd/tdd-03-reopen-limit.md) · [TDD #4](tdd/tdd-04-sla-deadline.md) · [TDD #5](tdd/tdd-05-audit-trail.md) · [TDD #6](tdd/tdd-06-dashboard.md)  
-Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection on the `SR-07` boundary](testing/fault-injection.md) · [`CR-01` regression](change-log.md)
+Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection on the `SR-07` boundary](testing/fault-injection.md) · [`CR-01` regression](change-log.md) · [`NFR-01` benchmark](testing/nfr-01-benchmark.md) · [Rollback & recovery rehearsal](release/rollback-rehearsal.md)
 
 ---
 
