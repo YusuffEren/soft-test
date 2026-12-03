@@ -20,12 +20,12 @@
 ### Blocked Item Policy
 * If a card is blocked for >12 hours, add the `BLOCKED` label/flag in Jira, comment with the exact blocker and owner, and notify the team immediately. Blocked items still count toward WIP limits until resolved.
 
-### Definition of Done (DoD v1.0)
+### Definition of Done (DoD v1.1)
 An item may move to `Done` **only** when:
 1. All Acceptance Criteria are satisfied.
 2. Relevant automated tests (TDD unit tests / integration tests) are written and passing.
 3. Code has been peer-reviewed by another team member with meaningful feedback (not just "LGTM").
-4. CI pipeline (`mvn test` + JaCoCo) passes on the PR and after merge to `main`.
+4. CI pipeline (`mvn verify` + JaCoCo `OR-02` gate) passes on the PR and after merge to `main`, **and the Docker-backed PostgreSQL and acceptance suites ran with 0 skips** (v1.1, Process Improvement #2, see `docs/kanban-flow-metrics.md` §5).
 5. Related documentation (SRS, UML, Traceability Matrix, or Setup Guide) is updated if affected.
 6. No critical defect blocks intended behavior.
 

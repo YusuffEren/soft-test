@@ -9,8 +9,8 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Individual Task Guides (Turn-by-Turn)
 * [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 4 done (Merged PR #11 `IT-22`; opened PR #12 with `CR-02`, Defect Log, Client Acceptance, Evidence Index & Final Report draft)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 4)** (Review PR #12 → Independent Setup Trial `NFR-04`, Process Improvement #2, Independent Review `docs/srs.md` §10 & AI Usage Log)
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ⏳ Final turn (Review Alper's PR → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (Merged PR #12; opened PR #13 with Process Improvement #2, SRS v1.2 & AI/Dependency Log). `NFR-04` trial done (found and fixed `DEF-04`). Still open: Independent Review `docs/srs.md` §10, `CONF-03`
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **ACTIVE TURN NOW (Final)** (Review & merge PR #13 → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
 
 ## Project Documentation
 * [Master Evidence Index](docs/evidence-index.md)
@@ -23,14 +23,15 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
 * [Week 3 Integrated Progress Report](docs/06-week3-progress-report.md)
 * [Requirements Change Log (`CR-01` & `CR-02`)](docs/change-log.md)
-* [Defect Log & Root-Cause Learning (3 Real Defects)](docs/defect-log.md)
+* [Defect Log & Root-Cause Learning (4 Real Defects)](docs/defect-log.md)
 * [Simulated Client Acceptance & Limitations](docs/client-acceptance.md)
 * [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)
-* [Kanban Flow Metrics & Process Improvement #1 (`IT-12`)](docs/kanban-flow-metrics.md)
-* [Software Requirements Specification v1.1 (`IT-14`, `IT-21`)](docs/srs.md)
+* [Kanban Flow Metrics & Process Improvements #1–#2 (`IT-12`, `IT-24`)](docs/kanban-flow-metrics.md)
+* [Software Requirements Specification v1.2 (`IT-14`, `IT-21`, `IT-24`)](docs/srs.md)
 * [Fault Injection Experiment (`IT-21`)](docs/testing/fault-injection.md)
+* [Responsible AI Usage & Dependency/License Log (`IT-24`)](docs/ai-and-dependencies-log.md)
 * [Setup Guide: Docker Compose test deployment (`IT-22`)](docs/setup-guide.md)
 * [UML Core Domain Class Diagram (`IT-14`)](docs/uml/class-diagram.md)
 * [UML Sequence Diagrams (`IT-17`)](docs/uml/sequence-diagrams.md)

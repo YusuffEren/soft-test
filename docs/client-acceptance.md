@@ -27,7 +27,7 @@
 | **NFR-01** | `GET /api/dashboard` p95 ≤ 200 ms (10 concurrent requests, 1,000 synthetic tickets in Docker) | ⏳ **Scheduled (Buğra, Week 5)** | `SEED_TICKET_COUNT=1000` is ready in `docker-compose.yml`; benchmark script & results to be added before `v1.0.0`. |
 | **NFR-02** | 0% flakiness across 10 consecutive runs via injected UTC `Clock` | 🟡 **Partially Verified** | No test failed intermittently in any CI run; the only failed runs in history are the controlled `OR-02` failure (`docs/ci-evidence.md`) and one transient infrastructure failure (Maven Central download). Explicit 10-consecutive-run record pending. |
 | **NFR-03** | 100% unauthorized transitions (across 3 roles × 6 states) return `403 Forbidden` with 0 state mutations | 🟡 **Partially Verified** | Core role/ownership paths verified across `TicketLifecycleTest`, `TicketApiTest`, `TicketPersistenceIntegrationTest`, and `Scenario2` Acceptance Test; exhaustive 3 × 6 role/state matrix test pending (`docs/srs.md` §6.3). |
-| **NFR-04** | Independent developer clones, starts via Setup Guide, creates & resolves 1 ticket in ≤ 15 min | ⏳ **Scheduled (Alper, Week 5)** | `docs/setup-guide.md` delivered in PR #11; Alper will execute and time the independent setup trial on a clean clone. |
+| **NFR-04** | Independent developer clones, starts via Setup Guide, creates & resolves 1 ticket in ≤ 15 min | ✅ **Verified** | Windows 11 trial on 2026-12-03 (`docs/setup-guide.md` §9): trial 1 failed (`DEF-04`, CRLF `mvnw`); after the fix (`0a5dba9`) trial 2 reached `RESOLVED` in 73 s with 0 undocumented steps, well under the 15-minute limit. Method: Alper followed the guide step by step while his AI assistant ran the commands; the 73 s excludes a person typing them. |
 
 ---
 

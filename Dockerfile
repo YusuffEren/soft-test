@@ -5,7 +5,8 @@ FROM eclipse-temurin:21-jdk AS build
 WORKDIR /workspace
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw --batch-mode --quiet dependency:go-offline
+# Strip CR in case the build context comes from an older Windows checkout with CRLF endings (DEF-04).
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw --batch-mode --quiet dependency:go-offline
 COPY src/ src/
 RUN ./mvnw --batch-mode --quiet package -DskipTests
 

@@ -1,12 +1,12 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 4 — Active)**
+**Current Turn Status:** ✅ Rotation 4 done (PR #12 merged, PR #13 open for Buğra). `NFR-04` trial done (`DEF-04` fixed). Still open: Independent Review, `CONF-03`
 
 ---
 
 ## 0. Rotation 4 — What You Must Do Right Now (Week 5–6)
-- [ ] **Step 1 — Review & Merge Yusuf's PR #12 (`feat/IT-23-cr02-defects-and-evidence`):**
+- [x] **Step 1 — Review & Merge Yusuf's PR #12 (`feat/IT-23-cr02-defects-and-evidence`):**
   1. Review `docs/change-log.md` (`CR-02`), `docs/defect-log.md` (`DEF-01..03`), `docs/client-acceptance.md`, `docs/evidence-index.md`, and `docs/07-final-report.md`.
   2. Verify CI is **GREEN** and merge using **"Create a merge commit"**.
 - [ ] **Step 2 — Alper's Final Week 5–6 Deliverables (`feat/IT-24-setup-trial-and-pi2`):**

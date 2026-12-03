@@ -11,7 +11,8 @@
 * **Project Proposal & Scope:** [`docs/01-proposal.md`](01-proposal.md)
 * **Kanban Board Policies, WIP Limits & Definition of Done:** [`docs/02-kanban-board-and-week1-tasks.md`](02-kanban-board-and-week1-tasks.md)
 * **Flow Metrics, Bottleneck Analysis & Process Improvement #1:** [`docs/kanban-flow-metrics.md`](kanban-flow-metrics.md)
-* **Process Improvement #2:** *Scheduled in Alper's Rotation 4 (`docs/kanban-flow-metrics.md` §5)*
+* **Process Improvement #2 (CI fails when Docker-backed tests are skipped, `IT-24`):** [`docs/kanban-flow-metrics.md`](kanban-flow-metrics.md) §5
+* **Responsible AI Usage & Dependency/License Log (`IT-24`):** [`docs/ai-and-dependencies-log.md`](ai-and-dependencies-log.md)
 * **Risk Register & Feasibility Notes (`R-01..R-15`):** [`docs/risk-register.md`](risk-register.md)
 * **Week 3 Integrated Progress Report:** [`docs/06-week3-progress-report.md`](06-week3-progress-report.md)
 * **Final Project Report:** [`docs/07-final-report.md`](07-final-report.md)
@@ -25,7 +26,7 @@
 * **Requirements Baseline (6 User, 12 System, 4 Measurable NFRs, 2 Conflicts):** [`docs/03-requirements-baseline.md`](03-requirements-baseline.md)
 * **2 Form-Based Specifications & 13-Rule Decision Table:** [`docs/04-specifications-and-decision-table.md`](04-specifications-and-decision-table.md)
 * **3 Detailed Scenarios & Given–When–Then Acceptance Criteria:** [`docs/05-scenarios-and-acceptance-criteria.md`](05-scenarios-and-acceptance-criteria.md)
-* **Software Requirements Specification (SRS v1.1 + Traceability Matrix):** [`docs/srs.md`](srs.md)
+* **Software Requirements Specification (SRS v1.2 + Traceability Matrix):** [`docs/srs.md`](srs.md)
 * **Requirements Change Log (`CR-01` Escalation Policy & `CR-02` Input Length Bounds):** [`docs/change-log.md`](change-log.md)
 * **UML Models (All 5 Required Diagrams):**
   * Use Case & State Diagrams: [`docs/uml/use-case-and-state-diagrams.md`](uml/use-case-and-state-diagrams.md)
@@ -52,6 +53,6 @@
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
 * **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#11 merged with `--merge`, preserving full TDD history)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
-* **Defect Learning (3 Real Defects):** [`docs/defect-log.md`](defect-log.md)
+* **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
 * **Rollback & Recovery Rehearsal + NFR-01 Benchmark:** *Scheduled in Buğra's final turn before `v1.0.0`*
