@@ -178,4 +178,18 @@ class TicketCreationTest {
                 .isInstanceOf(TicketValidationException.class)
                 .hasMessageContaining("title");
     }
+
+    @Test
+    void computesSlaDeadlinesForAllFourPrioritiesPerSr08() {
+        // Closes OI-02: explicitly verify HIGH (+8h) and LOW (+72h) alongside CRITICAL (+2h) and MEDIUM (+24h)
+        Ticket critical = ticketFactory.create("Router down", "Core campus router stopped responding", TicketCategory.NETWORK, TicketPriority.CRITICAL, "student1");
+        Ticket high = ticketFactory.create("Projector dead", "Classroom B-204 projector HDMI dead", TicketCategory.HARDWARE, TicketPriority.HIGH, "student1");
+        Ticket medium = ticketFactory.create("IDE crash", "Lab C IDE crashes when opening project", TicketCategory.SOFTWARE, TicketPriority.MEDIUM, "student1");
+        Ticket low = ticketFactory.create("Font request", "Install monospace font on Lab A image", TicketCategory.SOFTWARE, TicketPriority.LOW, "student1");
+
+        assertThat(critical.getSlaDeadline()).isEqualTo(Instant.parse("2026-12-01T11:00:00Z"));
+        assertThat(high.getSlaDeadline()).isEqualTo(Instant.parse("2026-12-01T17:00:00Z"));
+        assertThat(medium.getSlaDeadline()).isEqualTo(Instant.parse("2026-12-02T09:00:00Z"));
+        assertThat(low.getSlaDeadline()).isEqualTo(Instant.parse("2026-12-04T09:00:00Z"));
+    }
 }

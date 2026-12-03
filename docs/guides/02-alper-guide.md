@@ -1,11 +1,24 @@
 # Individual Task Guide — Alper
 
 **Role Focus:** Requirements Engineering, Business Rules, Integration & Coverage QA  
-**Current Turn Status:** ✅ **Rotation 3 delivered — PR #10 open for Buğra** (Independent Review and `CONF-03` still open, see below)
+**Current Turn Status:** 👉 **YOUR TURN NOW (Rotation 4 — Active)**
 
 ---
 
-## 0. Rotation 3 — Week 4
+## 0. Rotation 4 — What You Must Do Right Now (Week 5–6)
+- [ ] **Step 1 — Review & Merge Yusuf's PR #12 (`feat/IT-23-cr02-defects-and-evidence`):**
+  1. Review `docs/change-log.md` (`CR-02`), `docs/defect-log.md` (`DEF-01..03`), `docs/client-acceptance.md`, `docs/evidence-index.md`, and `docs/07-final-report.md`.
+  2. Verify CI is **GREEN** and merge using **"Create a merge commit"**.
+- [ ] **Step 2 — Alper's Final Week 5–6 Deliverables (`feat/IT-24-setup-trial-and-pi2`):**
+  1. **Independent Setup Trial (`NFR-04` ≤ 15 min):** Follow `docs/setup-guide.md` on a clean run (including Windows PowerShell commands if on Windows), time the clone → start → create & resolve 1 ticket workflow, record your real timing & any guide fixes in `docs/setup-guide.md` §7 and update `docs/client-acceptance.md` (`NFR-04`).
+  2. **Process Improvement #2 (`docs/kanban-flow-metrics.md` §5):** Document the second before-and-after process improvement (e.g., adding CI guard against silently skipped Docker tests / `DEF-03` or reducing stacked PR size / review turnaround across Rotations 2–4).
+  3. **Independent Requirements Review & `CONF-03` (`docs/srs.md` §9.1 & §10, closing `R-10`):** Record real independent review findings (instructor or peer team) and `CONF-03` decision; update `docs/srs.md` for `CR-02`.
+  4. **Responsible AI Usage & Dependency/License Log:** Add `docs/ai-and-dependencies-log.md` and link it in `docs/evidence-index.md`.
+  5. Open PR #13 and hand off to **Buğra** for the final `NFR-01` benchmark, Rollback/Recovery Rehearsal, and `v1.0.0` release tag.
+
+---
+
+## 0a. Rotation 3 — Completed (PR #10 Merged)
 - [x] **Step 1 — Reviewed & merged PR #7 (`IT-09`, Buğra) and PR #9 (`CR-01`, Yusuf)** with merge commits.
 - [x] **Step 2 — `feat/IT-21-integration-and-fault-injection`:**
   1. **Persistence + 4 integration tests (`SR-10`):** JPA adapters (`persistence` package) on embedded H2, transactional status changes, and `@Version` optimistic locking. Tests: `TicketPersistenceIntegrationTest` (3) and `TicketRestartPersistenceTest` (1). Result: 72/72 tests, domain line coverage 98.8%.

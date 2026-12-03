@@ -8,11 +8,13 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * **Tech Stack:** Java 21, Spring Boot 3, Maven, JUnit 5, JaCoCo, PostgreSQL/H2, GitHub Actions, Docker
 
 ## Individual Task Guides (Turn-by-Turn)
-* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 4)** (Review & merge Buğra's `IT-22` PR → Week 5–6 work)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 3 delivered (Merged PR #7 & #9; opened PR #10 with JPA persistence + integration tests, fault injection and SRS v1.1). Independent Review still pending
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ✅ Rotation 3 done (Merged PR #10; opened the `IT-22` PR: Docker Compose + PostgreSQL, Setup Guide, 3 Acceptance Tests)
+* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Rotation 4 done (Merged PR #11 `IT-22`; opened PR #12 with `CR-02`, Defect Log, Client Acceptance, Evidence Index & Final Report draft)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — 👉 **ACTIVE TURN NOW (Rotation 4)** (Review PR #12 → Independent Setup Trial `NFR-04`, Process Improvement #2, Independent Review `docs/srs.md` §10 & AI Usage Log)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ⏳ Final turn (Review Alper's PR → `NFR-01` benchmark, Rollback/Recovery Rehearsal & Release Tag `v1.0.0`)
 
 ## Project Documentation
+* [Master Evidence Index](docs/evidence-index.md)
+* [Final Project Report (Draft for v1.0.0)](docs/07-final-report.md)
 * [Project Proposal](docs/01-proposal.md)
 * [Risk Register & Feasibility Notes](docs/risk-register.md)
 * [Kanban Board Setup & Week 1–2 Task Distribution](docs/02-kanban-board-and-week1-tasks.md)
@@ -20,7 +22,9 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Form-Based Specifications & Decision Table](docs/04-specifications-and-decision-table.md)
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
 * [Week 3 Integrated Progress Report](docs/06-week3-progress-report.md)
-* [Requirements Change Log (`CR-01` Escalation Policy)](docs/change-log.md)
+* [Requirements Change Log (`CR-01` & `CR-02`)](docs/change-log.md)
+* [Defect Log & Root-Cause Learning (3 Real Defects)](docs/defect-log.md)
+* [Simulated Client Acceptance & Limitations](docs/client-acceptance.md)
 * [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)

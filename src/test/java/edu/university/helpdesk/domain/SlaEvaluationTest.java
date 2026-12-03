@@ -47,14 +47,21 @@ class SlaEvaluationTest {
 
     @Test
     void activeTicketAtExactDeadlineBoundaryIsStillOnTime() {
-        // AC-19.1: now == slaDeadline -> overdue = false
-        Clock clock = Clock.fixed(CRITICAL_DEADLINE, ZoneOffset.UTC);
-        SlaEvaluationService service = new SlaEvaluationService(clock);
+        // AC-19.1 + PR #9 review: now == slaDeadline -> overdue = false and escalated = false
+        Clock criticalClock = Clock.fixed(CRITICAL_DEADLINE, ZoneOffset.UTC);
+        SlaEvaluation criticalAtDeadline = new SlaEvaluationService(criticalClock)
+                .evaluate(criticalTicketInStatus(TicketStatus.IN_PROGRESS));
 
-        SlaEvaluation result = service.evaluate(criticalTicketInStatus(TicketStatus.IN_PROGRESS));
+        assertThat(criticalAtDeadline.overdue()).isFalse();
+        assertThat(criticalAtDeadline.escalated()).isFalse();
+        assertThat(criticalAtDeadline.remainingOrOverdueMinutes()).isZero();
 
-        assertThat(result.overdue()).isFalse();
-        assertThat(result.remainingOrOverdueMinutes()).isZero();
+        Instant highDeadline = CREATED_AT.plus(TicketPriority.HIGH.slaDuration());
+        SlaEvaluation highAtDeadline = new SlaEvaluationService(Clock.fixed(highDeadline, ZoneOffset.UTC))
+                .evaluate(ticketWithPriority(TicketPriority.HIGH, TicketStatus.IN_PROGRESS));
+
+        assertThat(highAtDeadline.overdue()).isFalse();
+        assertThat(highAtDeadline.escalated()).isFalse();
     }
 
     @Test
