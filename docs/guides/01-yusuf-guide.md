@@ -1,11 +1,23 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** ✅ **Rotation 4 Completed — Handed off to Alper (PR #12)**
+**Current Turn Status:** 👉 **FINAL REVIEW — Buğra's `IT-25` PR (`NFR-01` benchmark, Rollback/Recovery Rehearsal)**
 
 ---
 
-## 0. Rotation 4 — Completed
+## 0. Final Review (After PR #13)
+- [ ] **Step 1 — Review & Merge Buğra's `IT-25` PR (`feat/IT-25-benchmark-rollback-release`):**
+  1. Verify CI is **GREEN** (90 tests, the Docker-test guard passes). The PR changes no application code: only `docker-compose.yml` (the image tag now comes from `APP_VERSION`), two scripts and documents.
+  2. Suggested review focus:
+     * `docs/testing/nfr-01-benchmark.md`: is the method a fair reading of `NFR-01` (10 concurrent requests, 1,000 tickets, p95)? If you have Docker, run `python3 scripts/benchmark-dashboard.py` once yourself (setup guide §5 for the 1,000-ticket seed).
+     * `docs/release/rollback-rehearsal.md`: the DB compatibility rules (§3) and the runbook (§4); try `scripts/smoke-check.sh` against a running stack.
+     * Your own row in `docs/ai-and-dependencies-log.md` §1.2 is still empty.
+  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
+- [ ] **Step 2 — Release:** after the merge, Buğra tags `v1.0.0` on `main` once CI is green. Then update `docs/evidence-index.md` (release tag line) and the demo plan in `docs/07-final-report.md` if needed.
+
+---
+
+## 0a. Rotation 4 — Completed
 - [x] **Step 1 — Reviewed & merged Buğra's PR #11 (`IT-22`)** with a merge commit after verifying CI run `46925637345` (89/89 passing, 0 skipped, Docker-backed tests verified).
 - [x] **Step 2 — Week 5–6 Deliverables (`feat/IT-23-cr02-defects-and-evidence`, PR #12):**
   * Added **`CR-02`** (Domain Input Length Bounds & Safe Persistence Error Mapping) to `docs/change-log.md`.
