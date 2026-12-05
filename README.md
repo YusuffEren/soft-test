@@ -8,9 +8,9 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * **Tech Stack:** Java 21, Spring Boot 3, Maven, JUnit 5, JaCoCo, PostgreSQL/H2, GitHub Actions, Docker
 
 ## Individual Task Guides (Turn-by-Turn)
-* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — 👉 **ACTIVE TURN NOW (Final review)** (Review & merge Buğra's `IT-25` PR: `NFR-01` benchmark & Rollback/Recovery Rehearsal → then Buğra tags `v1.0.0`)
-* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (Merged PR #12; opened PR #13 with Process Improvement #2, SRS v1.2 & AI/Dependency Log). `NFR-04` trial done (found and fixed `DEF-04`). Still open: Independent Review `docs/srs.md` §10, `CONF-03`
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ✅ Rotation 4 done (Merged PR #13; opened the `IT-25` PR with the `NFR-01` benchmark and the Rollback/Recovery Rehearsal). Left: tag `v1.0.0` after the merge
+* [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Final review & `IT-26` done (Merged PR #14 `IT-25`; enabled `main` branch protection `R-13`; opened PR #15 with Yusuf's AI log row & 10-run `NFR-02` verification)
+* [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (PR #13 merged: PI #2, SRS v1.2, AI/Dependency Log, `NFR-04` Windows trial + `DEF-04`). Still open: Independent Review `docs/srs.md` §10, `CONF-03`
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **FINAL RELEASE STEP** (Review/merge PR #15 `IT-26` → tag `v1.0.0` on `main`)
 
 ## Project Documentation
 * [Master Evidence Index](docs/evidence-index.md)
@@ -27,6 +27,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 * [Simulated Client Acceptance & Limitations](docs/client-acceptance.md)
 * [CI Fail & Fix Evidence (OR-02 coverage gate)](docs/ci-evidence.md)
 * [`NFR-01` Dashboard Benchmark](docs/testing/nfr-01-benchmark.md)
+* [`NFR-02` Determinism Check (10 Consecutive Runs)](docs/testing/nfr-02-determinism.md)
 * [Rollback & Recovery Rehearsal (`v1.0.0` → faulty `v1.1.0` → `v1.0.0`)](docs/release/rollback-rehearsal.md)
 * [Requirements Elicitation Notes (`IT-03`)](docs/elicitation-notes.md)
 * [UML Use Case & State Diagrams (`IT-11`)](docs/uml/use-case-and-state-diagrams.md)
