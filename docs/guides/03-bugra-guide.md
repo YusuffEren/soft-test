@@ -1,7 +1,7 @@
 # Individual Task Guide — Buğra
 
 **Role Focus:** CI/CD Pipeline, Persistence, Docker Packaging & Acceptance Testing  
-**Current Turn Status:** 👉 **FINAL RELEASE STEP — Review/merge PR #15 (`IT-26`) & tag `v1.0.0` on `main`**
+**Current Turn Status:** ✅ **Done: PR #15 merged and `v1.0.0` tagged on `main` (`3391127`)**
 
 ---
 
@@ -15,7 +15,7 @@
   3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
 - [x] **Step 2 — `NFR-01` Benchmark** *(`IT-25`: p95 7.6–9.0 ms, `docs/testing/nfr-01-benchmark.md`)*: `GET /api/dashboard` p95 ≤ 200 ms with 10 concurrent requests on 1,000 synthetic tickets (`SEED_TICKET_COUNT=1000`). Record the script, the environment and the real numbers.
 - [x] **Step 3 — Rollback & Recovery Rehearsal** *(`IT-25`: `docs/release/rollback-rehearsal.md`, `scripts/smoke-check.sh`)*: `v1.0.0` → faulty `v1.1.0` → rollback to `v1.0.0`, with DB compatibility notes and a `/api/health` smoke check.
-- [ ] **Step 4 — Tag `v1.0.0`** once PR #12, the `IT-24` PR and your benchmark/rollback work are merged and CI on `main` is green. *(PR #12 and #13 merged; waiting for Yusuf to merge the `IT-25` PR.)*
+- [x] **Step 4 — Tag `v1.0.0`** once PR #12, the `IT-24` PR and your benchmark/rollback work are merged and CI on `main` is green. *(Tagged on `3391127` after PR #14 and #15; CI run `47645684200` green.)*
   ```bash
   git checkout main && git pull
   git tag -a v1.0.0 -m "soft-test v1.0.0: final assessment release" && git push origin v1.0.0
@@ -138,4 +138,4 @@ Follow strict **Red → Green → Refactor** commits:
 - [x] **CI Fail & Fix Evidence** (Week 3, done early in PR #8, controlled failure + OR-02 coverage gate): Record 1 genuine (or explicitly labeled controlled) failed GitHub Actions CI run, root cause, and corrective fix in `docs/ci-evidence.md`.
 - [x] **Docker & Test Deployment** (Week 4, `IT-22`): Add `Dockerfile`, `docker-compose.yml` (App + PostgreSQL + synthetic seed data), `docs/setup-guide.md`, and **3 Acceptance Tests**.
 - [x] **Rollback & Recovery Rehearsal** (Week 5, `IT-25`): Demonstrate `v1.0.0` → faulty `v1.1.0` → rollback to `v1.0.0` with DB compatibility notes and `/api/health` smoke check.
-- [ ] **Week 6:** Tag final release (`v1.0.0`), export evidence archive, verify instructor permissions, and prepare individual defense.
+- [ ] **Week 6:** ~~Tag final release (`v1.0.0`)~~ *(done)*, export evidence archive, verify instructor permissions, and prepare individual defense.

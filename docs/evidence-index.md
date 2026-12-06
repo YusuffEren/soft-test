@@ -3,7 +3,7 @@
 **Project:** `soft-test` — University IT Help Desk & Service Request Workflow (Topic 4)  
 **Team:** Yusuf, Alper, Buğra | **Methodology:** Kanban (3-person team)  
 **Repository:** https://github.com/YusuffEren/soft-test  
-**Final Assessment Release Tag:** *Pending `v1.0.0`: Rollback Rehearsal and `NFR-01` benchmark are done (PR for `IT-25`); Buğra tags `v1.0.0` once that PR is merged and CI on `main` is green*
+**Final Assessment Release Tag:** [`v1.0.0`](https://github.com/YusuffEren/soft-test/releases/tag/v1.0.0): annotated tag on `main` at `3391127` (PR #15 merge), CI run `47645684200` green. Application code (`src/`, `pom.xml`, `Dockerfile`) is identical to the release candidate rehearsed in `docs/release/rollback-rehearsal.md` (`12a6e42`).
 
 ---
 
@@ -52,7 +52,7 @@
 * **Pipeline as Code:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 * **GitHub Actions Run History:** https://github.com/YusuffEren/soft-test/actions
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
-* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#14 merged with `--merge`, preserving full TDD history; `main` branch protection requires 1 PR approval + `build-and-test`)
+* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#15 merged with `--merge`, preserving full TDD history; `main` branch protection requires 1 PR approval + `build-and-test`)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
 * **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
