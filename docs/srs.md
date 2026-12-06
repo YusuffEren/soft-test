@@ -126,13 +126,13 @@ Precise operation contracts and the authorization matrix are in:
 | `SR-05` | `ensureAuthorized` + `UnauthorizedTransitionException` | `TicketLifecycleTest` (TDD #2), `TicketApiTest` | ✅ Domain + HTTP `403` (`IT-17`) |
 | `SR-06` v1.1 | `requireValidResolutionNote`, `InputLimits` (`CR-02`) | `TicketLifecycleTest` (TDD #2), `InputLengthLimitTest`, `TicketApiTest.tooLongResolutionNoteReturns400NotServerErrorAndKeepsInProgress` | ✅ |
 | `SR-07` | `MAX_REOPEN_COUNT`, `ReopenLimitExceededException` | `TicketReopenLimitTest` (TDD #3) | ✅ |
-| `SR-08` | `TicketPriority.slaDuration`, `TicketFactory` | `TicketCreationTest`, `SlaEvaluationTest` (TDD #4) | ✅ (see `OI-02`) |
+| `SR-08` | `TicketPriority.slaDuration`, `TicketFactory` | `TicketCreationTest` (all 4 priorities, `OI-02`), `SlaEvaluationTest` (TDD #4) | ✅ |
 | `SR-09` v1.1 | `SlaEvaluationService.evaluate`, `TicketStatus.isSlaStopped`, `TicketPriority.isEscalated` (`CR-01`) | `SlaEvaluationTest` (TDD #4 + `CR-01` regression tests) | ✅ |
 | `SR-10` | `AuditTrail`, `AuditEntry`, `TicketLifecycleService.recordTransition`; `JpaTicketRepository`, `JpaAuditTrail`, `TicketEntity`, `AuditEntryEntity` | `TicketAuditTrailTest` (TDD #5), `TicketPersistenceIntegrationTest`, `TicketRestartPersistenceTest` (`IT-21`), `TicketPersistencePostgresTest` (`IT-22`) | ✅ Recording + persistence on H2 and PostgreSQL 16 (state survives a restart on a file database) |
 | `SR-11` v1.1 | `ServiceDashboardService.summarize`, `DashboardSummary` (`escalatedCount`), `GET /api/dashboard` | `ServiceDashboardTest`, `DashboardApiTest` (TDD #6 + `CR-01`), `Scenario3BoundariesAndConcurrencyAcceptanceTest` (PostgreSQL) | ✅ |
 | `SR-12` v1.1 | `HealthController`; `ApiExceptionHandler` (`CR-02`) | `HelpDeskApplicationTests` (`GET /api/health`), setup guide smoke check | ✅ Health endpoint. The `DataIntegrityViolationException` → `400` mapping is a safety net with no direct test, because `InputLimits` rejects the known cases first |
 | Scenarios 1–3 (acceptance) | Normal lifecycle; unauthorized and invalid transitions; SLA and reopen-limit boundaries plus concurrent requests. Run over real HTTP against PostgreSQL 16 | `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest` (`IT-22`) | ✅ In CI with a no-skip guard (`kanban-flow-metrics.md` §5) |
-| `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks | ✅ Repeated-run evidence pending |
+| `NFR-02` | Injected UTC `Clock` in all services | All domain tests use fixed or mutable UTC clocks; 10 consecutive runs (59 tests × 10 = 590 executions, 0 failures) recorded on a `UTC+03:00` host (`docs/testing/nfr-02-determinism.md`) | ✅ Verified |
 | `NFR-03` | `ensureAuthorized`, guards before mutation, transactional status change | `TicketLifecycleTest`, `TicketReopenLimitTest`, `TicketAuditTrailTest`, `TicketPersistenceIntegrationTest.rejectedTransitionsLeaveTheDatabaseUnchanged` (row version and audit rows unchanged after `403`/`400`/`409`) | 🟡 Full 3 × 6 role/state suite pending |
 | `NFR-01` | `GET /api/dashboard` (`ServiceDashboardService`, `JpaTicketRepository.findAll`) | `scripts/benchmark-dashboard.py` on the Docker Compose stack with 1,000 tickets (`docs/testing/nfr-01-benchmark.md`) | ✅ p95 7.6–9.0 ms warm, 11.0 ms cold (limit 200 ms), 0 errors |
 | `NFR-04` | — | Independent Setup Trial on Windows 11, `docs/setup-guide.md` §9 (73 s after the `DEF-04` fix) | ✅ Verified (method in `docs/client-acceptance.md`) |
@@ -151,9 +151,9 @@ Other verification evidence: [CI fail & fix](ci-evidence.md) · [Fault injection
 ---
 
 ## 8. System Evolution
-* **✅ Change Challenge #1, `CR-01` Priority-Based Escalation Policy (Week 3, implemented).** See the [Change Log](change-log.md). This SRS (now v1.2) and the class diagram reflect `CR-01`. The baseline table, Form-Based Spec #2 and the state diagram note still have to be updated to v1.1 (raised in the PR #9 review).
+* **✅ Change Challenge #1, `CR-01` Priority-Based Escalation Policy (Week 3, implemented).** See the [Change Log](change-log.md). This SRS (v1.2), the class diagram, the baseline table (`03-requirements-baseline.md`), Form-Based Spec #2 (`04-specifications-and-decision-table.md`) and the state diagram note (`uml/use-case-and-state-diagrams.md`) are all updated to v1.1+.
 * **✅ Persistence (Week 4, `IT-21`, `IT-22`).** JPA adapters for `Ticket` and `AuditTrail` complete `SR-10` on H2 and on PostgreSQL 16 (Docker Compose).
-* **✅ Change #2, `CR-02` Domain Input Length Bounds (Week 4–5, implemented in PR #11).** It came from a real review finding (`DEF-01`). This SRS is at v1.2 for `SR-02`, `SR-06` and `SR-12`; the baseline table still shows v1.0 for these.
+* **✅ Change #2, `CR-02` Domain Input Length Bounds (Week 4–5, implemented in PR #11).** It came from a real review finding (`DEF-01`). Both this SRS (v1.2) and the baseline/spec tables (`SR-02`, `SR-06`, `SR-12` v1.1 in PR #12) reflect `CR-02`.
 * **Deferred (out of MVP scope per the Proposal):** SSO/LDAP integration and email/SMS notifications.
 * **Proposal, not yet agreed:** whether the SLA clock should restart or pause when a ticket is `REOPENED`. Currently the original `slaDeadline` still applies.
 

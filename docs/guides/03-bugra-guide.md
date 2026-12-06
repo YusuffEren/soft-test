@@ -1,7 +1,7 @@
 # Individual Task Guide — Buğra
 
 **Role Focus:** CI/CD Pipeline, Persistence, Docker Packaging & Acceptance Testing  
-**Current Turn Status:** ✅ **Rotation 4 done (PR #13 merged, `IT-25` PR open for Yusuf). Left: tag `v1.0.0` after the merge**
+**Current Turn Status:** 👉 **FINAL RELEASE STEP — Review/merge PR #15 (`IT-26`) & tag `v1.0.0` on `main`**
 
 ---
 

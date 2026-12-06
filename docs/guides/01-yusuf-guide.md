@@ -1,19 +1,17 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** 👉 **FINAL REVIEW — Buğra's `IT-25` PR (`NFR-01` benchmark, Rollback/Recovery Rehearsal)**
+**Current Turn Status:** ✅ **Final Review & `IT-26` Completed — Ready for Alper/Buğra to merge PR #15 & tag `v1.0.0`**
 
 ---
 
-## 0. Final Review (After PR #13)
-- [ ] **Step 1 — Review & Merge Buğra's `IT-25` PR (`feat/IT-25-benchmark-rollback-release`):**
-  1. Verify CI is **GREEN** (90 tests, the Docker-test guard passes). The PR changes no application code: only `docker-compose.yml` (the image tag now comes from `APP_VERSION`), two scripts and documents.
-  2. Suggested review focus:
-     * `docs/testing/nfr-01-benchmark.md`: is the method a fair reading of `NFR-01` (10 concurrent requests, 1,000 tickets, p95)? If you have Docker, run `python3 scripts/benchmark-dashboard.py` once yourself (setup guide §5 for the 1,000-ticket seed).
-     * `docs/release/rollback-rehearsal.md`: the DB compatibility rules (§3) and the runbook (§4); try `scripts/smoke-check.sh` against a running stack.
-     * Your own row in `docs/ai-and-dependencies-log.md` §1.2 is still empty.
-  3. Approve and merge using **"Create a merge commit"** *(Do NOT squash!)*.
-- [ ] **Step 2 — Release:** after the merge, Buğra tags `v1.0.0` on `main` once CI is green. Then update `docs/evidence-index.md` (release tag line) and the demo plan in `docs/07-final-report.md` if needed.
+## 0. Final Review & `IT-26` — Completed
+- [x] **Step 1 — Reviewed & merged Buğra's `IT-25` PR #14 (`feat/IT-25-benchmark-rollback-release`)** with a merge commit (`1ca8a05`).
+- [x] **Step 2 — Pre-Release Completion (`feat/IT-26-yusuf-ai-log-and-nfr02`, PR #15):**
+  * Filled in Yusuf's AI usage row in `docs/ai-and-dependencies-log.md` §1.2 and updated §1.3 commit counts (`R-14` mitigated).
+  * Enabled `main` branch protection on GitHub requiring 1 PR approval + `build-and-test` status check (`R-13` closed).
+  * Executed 10 consecutive domain JUnit runs (590 executions, 0 failures) on `UTC+03:00` Windows 11 host (`docs/testing/nfr-02-determinism.md`, `NFR-02` verified, `R-01` closed).
+  * Handed off PR #15 for final merge + `v1.0.0` release tag by **Buğra** (and Independent Review `R-10` by **Alper** when conducted).
 
 ---
 

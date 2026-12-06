@@ -45,13 +45,14 @@
 * **Integration Tests (≥ 3 required):** `TicketPersistenceIntegrationTest` (3), `TicketRestartPersistenceTest` (1), `TicketPersistencePostgresTest` (PostgreSQL 16)
 * **Acceptance Tests (≥ 3 required):** `Scenario1NormalLifecycleAcceptanceTest`, `Scenario2UnauthorizedAndInvalidTransitionAcceptanceTest`, `Scenario3BoundariesAndConcurrencyAcceptanceTest`
 * **Controlled Fault Injection Experiment:** [`docs/testing/fault-injection.md`](testing/fault-injection.md)
-* **Coverage Report:** Enforced ≥ 80% domain line coverage via `jacoco:check` (`OR-02`); current domain line coverage **98.8% (247/250)**, **89/89 tests passing**.
+* **`NFR-02` Determinism Check (10 Consecutive Runs on `UTC+03:00` Host):** [`docs/testing/nfr-02-determinism.md`](testing/nfr-02-determinism.md)
+* **Coverage Report:** Enforced ≥ 80% domain line coverage via `jacoco:check` (`OR-02`); current domain line coverage **98.8% (247/250)**, **90/90 tests passing**.
 
 ## 4. Continuous Integration, Git Collaboration & Delivery (15% + 10% + 5%)
 * **Pipeline as Code:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 * **GitHub Actions Run History:** https://github.com/YusuffEren/soft-test/actions
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
-* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#13 merged with `--merge`, preserving full TDD history)
+* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#14 merged with `--merge`, preserving full TDD history; `main` branch protection requires 1 PR approval + `build-and-test`)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
 * **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
