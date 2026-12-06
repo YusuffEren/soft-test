@@ -16,12 +16,12 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 
 ## Project Documentation
 * [Master Evidence Index](docs/evidence-index.md)
-* [Final Project Report (Draft for v1.0.0)](docs/07-final-report.md)
+* [Final Project Report (`v1.0.0`)](docs/07-final-report.md)
 * [Project Proposal](docs/01-proposal.md)
 * [Risk Register & Feasibility Notes](docs/risk-register.md)
 * [Kanban Board Setup & Week 1–2 Task Distribution](docs/02-kanban-board-and-week1-tasks.md)
-* [Requirements Baseline v1.0 (6 User, 12 System, 4 Measurable NFRs)](docs/03-requirements-baseline.md)
-* [Form-Based Specifications & Decision Table](docs/04-specifications-and-decision-table.md)
+* [Requirements Baseline v1.1 (6 User, 12 System, 4 Measurable NFRs)](docs/03-requirements-baseline.md)
+* [Form-Based Specifications & Decision Table (v1.1)](docs/04-specifications-and-decision-table.md)
 * [Detailed Scenarios & Acceptance Criteria](docs/05-scenarios-and-acceptance-criteria.md)
 * [Week 3 Integrated Progress Report](docs/06-week3-progress-report.md)
 * [Requirements Change Log (`CR-01` & `CR-02`)](docs/change-log.md)
