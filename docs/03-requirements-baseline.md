@@ -1,8 +1,8 @@
-# Requirements Baseline v1.0 (IT-05)
+# Requirements Baseline v1.1 (IT-05)
 
 **Project:** University IT Help Desk & Service Request Workflow (Topic 4)  
 **Authors:** Alper (Lead), Yusuf, Buğra  
-**Version:** 1.0  
+**Version:** 1.1 (updated for `CR-01` & `CR-02`)  
 **Status:** Baseline — Ready for Independent Review (Week 2)
 
 ---
