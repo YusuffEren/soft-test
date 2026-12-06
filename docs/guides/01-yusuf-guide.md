@@ -1,7 +1,7 @@
 # Individual Task Guide — Yusuf
 
 **Role Focus:** Kanban Flow Coordinator, Domain Core, Change & Defect Tracking  
-**Current Turn Status:** ✅ **Final Review & `IT-26` Completed — Ready for Alper/Buğra to merge PR #15 & tag `v1.0.0`**
+**Current Turn Status:** ✅ **Final Review & `IT-26` Completed — PR #15 merged, `v1.0.0` tagged by Buğra**
 
 ---
 

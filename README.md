@@ -2,6 +2,8 @@
 
 Software Engineering Semester Project — Process Management, Requirements Engineering, and DevOps (**Topic 4**).
 
+**Release:** [`v1.0.0`](https://github.com/YusuffEren/soft-test/releases/tag/v1.0.0) (final assessment release, `main` at `3391127`)
+
 ## Team & Methodology
 * **Team:** Yusuf, Alper, Buğra
 * **Methodology:** Kanban (`Backlog` → `Ready [4]` → `In Progress [3]` → `In Review [2]` → `Done`)
@@ -10,7 +12,7 @@ Software Engineering Semester Project — Process Management, Requirements Engin
 ## Individual Task Guides (Turn-by-Turn)
 * [Yusuf's Guide](docs/guides/01-yusuf-guide.md) — ✅ Final review & `IT-26` done (Merged PR #14 `IT-25`; enabled `main` branch protection `R-13`; opened PR #15 with Yusuf's AI log row & 10-run `NFR-02` verification)
 * [Alper's Guide](docs/guides/02-alper-guide.md) — ✅ Rotation 4 done (PR #13 merged: PI #2, SRS v1.2, AI/Dependency Log, `NFR-04` Windows trial + `DEF-04`). Still open: Independent Review `docs/srs.md` §10, `CONF-03`
-* [Buğra's Guide](docs/guides/03-bugra-guide.md) — 👉 **FINAL RELEASE STEP** (Review/merge PR #15 `IT-26` → tag `v1.0.0` on `main`)
+* [Buğra's Guide](docs/guides/03-bugra-guide.md) — ✅ Final release done (Merged PR #15 `IT-26`; tagged `v1.0.0` on `main`)
 
 ## Project Documentation
 * [Master Evidence Index](docs/evidence-index.md)
