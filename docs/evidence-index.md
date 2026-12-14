@@ -52,7 +52,7 @@
 * **Pipeline as Code:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 * **GitHub Actions Run History:** https://github.com/YusuffEren/soft-test/actions
 * **Controlled CI Failure & Fix Evidence:** [`docs/ci-evidence.md`](ci-evidence.md) (Run `46692442444` fail → Run `46692505424` pass)
-* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#15 merged with `--merge`, preserving full TDD history; `main` branch protection requires 1 PR approval + `build-and-test`)
+* **Pull Requests & Peer Reviews:** https://github.com/YusuffEren/soft-test/pulls?q=is%3Apr+is%3Aclosed (PRs #1–#16 merged with `--merge`, preserving full TDD history; `main` branch protection requires 1 PR approval + `build-and-test`, enforced for non-admins)
 * **Packaging & Setup Guide:** [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`docs/setup-guide.md`](setup-guide.md)
 * **Defect Learning (4 Real Defects):** [`docs/defect-log.md`](defect-log.md)
 * **Client Acceptance & Limitations:** [`docs/client-acceptance.md`](client-acceptance.md)
