@@ -74,7 +74,7 @@ IT Support Unit Manager (client, simulated), IT Support Technician, Requester (s
 ---
 
 ## 4. User Requirements Definition
-The six user requirements `UR-01..UR-06`, with source, rationale, priority, dependencies and verification method, are defined in **[Requirements Baseline v1.0 §2](03-requirements-baseline.md#2-user-requirements-6-minimum)**.
+The six user requirements `UR-01..UR-06`, with source, rationale, priority, dependencies and verification method, are defined in **[Requirements Baseline v1.1 §2](03-requirements-baseline.md#2-user-requirements-6-minimum)**.
 
 Supporting material:
 * **Elicitation:** [Elicitation Notes (`IT-03`)](elicitation-notes.md), simulated client interview #1
@@ -96,7 +96,7 @@ Supporting material:
 ## 6. System Requirements Specification
 
 ### 6.1 Functional System Requirements
-`SR-01..SR-12` are defined in **[Requirements Baseline v1.0 §3](03-requirements-baseline.md#3-system-requirements-12-minimum)**.
+`SR-01..SR-12` are defined in **[Requirements Baseline v1.1 §3](03-requirements-baseline.md#3-system-requirements-12-minimum)**.
 
 **Changed in v1.1 by [`CR-01`](change-log.md#detailed-change-record--cr-01-priority-based-escalation-policy):** the change log is the authoritative text for these two requirements until the baseline table is updated.
 * **`SR-09` v1.1:** besides `overdue`, the system computes `escalated`. `CRITICAL` escalates as soon as `now > slaDeadline`; `HIGH` once `now ≥ slaDeadline + 60 min`; `MEDIUM`/`LOW` never; `RESOLVED`/`CLOSED` never.
